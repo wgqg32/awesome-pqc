@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PQC 分享第一部分 Elliptic Curve Lattice 与 Hash · 密码放映室</title><link rel="stylesheet" href="notes.css"></head>
+<body><nav><a href="index.html">← 课程目录</a><a href="foundations.html">打开讲义 ↗</a></nav>
+<main id="start"><h1>PQC 分享第一部分<br>Elliptic Curve Lattice 与 Hash</h1><p>面向零基础听众的分享第一部分。通过三组图认识 Elliptic Curve、Lattice 和 Hash，再理解它们在 Post-Quantum Cryptography（PQC）中的不同位置。中文解释，专业名词保留英文。</p>
+<p><a href="foundations.html">PQC 分享第一部分 HTML 文档</a> — 下载后可离线打开，图示保留矢量清晰度，并可打印或保存为 PDF。</p>
+<h2>先区分它们解决什么问题</h2>
+<p><strong>Elliptic Curve、Lattice 和 Hash 不是三个可以直接替换的 Encryption Algorithm。</strong>前两者是数学结构与方案基础；Hash 是一种 Cryptographic Primitive。PQC 关注的是：面对足够强的 Quantum Computer，如何继续安全地建立 Key 和验证 Digital Signature。PQC 可以在普通计算机上运行。<a href="https://www.rfc-editor.org/rfc/rfc9958.html">IETF RFC 9958</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>名词</th>
+<th>零基础理解</th>
+<th>典型输出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Encryption</td>
+<td>用 Key 把内容隐藏，授权方可 Decrypt</td>
+<td>Ciphertext</td>
+</tr>
+<tr>
+<td>Key Agreement / KEM</td>
+<td>让通信双方得到 Shared Secret，供后续保护通信使用</td>
+<td>Shared Secret；KEM 还传递 Encapsulation ciphertext</td>
+</tr>
+<tr>
+<td>Digital Signature</td>
+<td>用 Private key 签署，用 Public key 验证来源与内容是否被改动</td>
+<td>Signature</td>
+</tr>
+<tr>
+<td>Hash</td>
+<td>给内容生成固定长度的 Digest</td>
+<td>Digest；没有通用的 Decrypt 操作</td>
+</tr>
+</tbody></table></div>
+<h2>Elliptic Curve</h2>
+<h3>看图认识离散点上的运算</h3>
+<p>Elliptic Curve 是满足某类方程的数学结构。常用 ECC 在 <strong>Finite Field</strong> 上运算，因此图中是离散的点。图里的 <strong>mod 17</strong> 表示结果按除以 17 的余数计算；这是便于展示的 Toy example，不具备实际安全性。完整点集还包含未画出的 <strong>Point at Infinity</strong>。<a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=934896">NIST 基础说明</a></p>
+<figure><style>
+#pqc-ecc {color:var(--foreground);}
+#pqc-ecc .diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:calc(var(--font-size-base)*2);align-items:start}
+#pqc-ecc .diagram-panel{min-width:0;display:flex;flex-direction:column;gap:calc(var(--font-size-base)*.5)}
+#pqc-ecc .drawing{display:block;width:100%;max-width:370px;align-self:center;overflow:visible}
+#pqc-ecc .drawing text{fill:var(--foreground);font-family:inherit;font-size:inherit;font-weight:400}
+#pqc-ecc .drawing .subtle{fill:var(--muted-foreground)}
+#pqc-ecc .drawing .line{stroke:var(--foreground);stroke-width:1.5;fill:none}
+#pqc-ecc .drawing .grid{stroke:var(--border);stroke-width:1;fill:none}
+#pqc-ecc .drawing .dot{fill:var(--muted-foreground);opacity:.7}
+#pqc-ecc .drawing .active{fill:var(--viz-series-1)}
+#pqc-ecc .drawing .secondary{fill:var(--viz-series-3)}
+#pqc-ecc .drawing .accent-line{stroke:var(--viz-series-1);stroke-width:2;fill:none}
+#pqc-ecc .drawing .annotation{paint-order:stroke;stroke:var(--background);stroke-width:5;stroke-linejoin:round}
+#pqc-ecc .drawing .soft{fill:color-mix(in srgb,var(--viz-series-1) 9%,var(--background))}
+#pqc-ecc .diagram-label{margin-top:calc(var(--font-size-base)*.5)}
+#pqc-ecc .diagram-note{color:var(--muted-foreground)}
+</style>
+<div id="pqc-ecc"><div class="diagram-grid"><div class="diagram-panel"><h3>Finite Field · F₁₇</h3><div class="diagram-note">y² = x³ + 2x + 2 (mod 17)</div><svg class="drawing" viewBox="0 0 320 320" role="img" xmlns="http://www.w3.org/2000/svg"><title>Toy Elliptic Curve over F_17</title><desc>18 finite points satisfy y squared equals x cubed plus 2x plus 2 modulo 17. Base point G is (5,1). Seven G equals Q at (0,6). The point at infinity is not plotted.</desc><line x1="44" y1="46" x2="44" y2="270" class="grid" /><line x1="44" y1="270" x2="268" y2="270" class="grid" /><text x="44" y="291" class="subtle" text-anchor="middle">0</text><text x="29" y="275" class="subtle" text-anchor="end">0</text><line x1="100" y1="46" x2="100" y2="270" class="grid" /><line x1="44" y1="214" x2="268" y2="214" class="grid" /><text x="100" y="291" class="subtle" text-anchor="middle">4</text><text x="29" y="219" class="subtle" text-anchor="end">4</text><line x1="156" y1="46" x2="156" y2="270" class="grid" /><line x1="44" y1="158" x2="268" y2="158" class="grid" /><text x="156" y="291" class="subtle" text-anchor="middle">8</text><text x="29" y="163" class="subtle" text-anchor="end">8</text><line x1="212" y1="46" x2="212" y2="270" class="grid" /><line x1="44" y1="102" x2="268" y2="102" class="grid" /><text x="212" y="291" class="subtle" text-anchor="middle">12</text><text x="29" y="107" class="subtle" text-anchor="end">12</text><line x1="268" y1="46" x2="268" y2="270" class="grid" /><line x1="44" y1="46" x2="268" y2="46" class="grid" /><text x="268" y="291" class="subtle" text-anchor="middle">16</text><text x="29" y="51" class="subtle" text-anchor="end">16</text><text x="294" y="274" class="" text-anchor="start">x</text><text x="42" y="28" class="" text-anchor="start">y</text><circle cx="44" cy="186" r="3.8" class="dot"/><circle cx="44" cy="116" r="3.8" class="dot"/><circle cx="86" cy="256" r="3.8" class="dot"/><circle cx="86" cy="46" r="3.8" class="dot"/><circle cx="114" cy="256" r="3.8" class="dot"/><circle cx="114" cy="46" r="3.8" class="dot"/><circle cx="128" cy="228" r="3.8" class="dot"/><circle cx="128" cy="74" r="3.8" class="dot"/><circle cx="142" cy="186" r="3.8" class="dot"/><circle cx="142" cy="116" r="3.8" class="dot"/><circle cx="170" cy="256" r="3.8" class="dot"/><circle cx="170" cy="46" r="3.8" class="dot"/><circle cx="184" cy="186" r="3.8" class="dot"/><circle cx="184" cy="116" r="3.8" class="dot"/><circle cx="226" cy="172" r="3.8" class="dot"/><circle cx="226" cy="130" r="3.8" class="dot"/><circle cx="268" cy="214" r="3.8" class="dot"/><circle cx="268" cy="88" r="3.8" class="dot"/><rect x="108" y="250" width="12" height="12" class="secondary"/><circle cx="44" cy="186" r="7" class="active"/><text x="126" y="248" class="" text-anchor="start">G</text><text x="56" y="178" class="" text-anchor="start">Q</text></svg><div class="diagram-label">■ G = (5, 1)　● Q = (0, 6)</div></div><div class="diagram-panel"><h3>从 Private key 到 Public key</h3><div class="diagram-note">G 已公开，k 保密</div><svg class="drawing" viewBox="0 0 320 320" role="img" xmlns="http://www.w3.org/2000/svg"><title>Scalar multiplication from k and G to Q</title><desc>Given G and k compute Q. In a properly sized cryptographic group recovering k from G and Q is ECDLP. The tiny toy is not secure.</desc><defs><marker id="ecc-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="var(--foreground)"/></marker></defs><text x="160" y="30" class="subtle" text-anchor="middle">Private key</text><text x="160" y="57" class="" text-anchor="middle">k = 7</text><line x1="160" y1="72" x2="160" y2="111" class="line" marker-end="url(#ecc-arrow)"/><rect x="49" y="125" width="222" height="63" rx="2" class="soft"/><text x="160" y="151" class="" text-anchor="middle">Scalar multiplication</text><text x="160" y="176" class="" text-anchor="middle">Q = kG</text><line x1="160" y1="199" x2="160" y2="234" class="line" marker-end="url(#ecc-arrow)"/><text x="160" y="257" class="subtle" text-anchor="middle">Public key</text><text x="160" y="282" class="" text-anchor="middle">Q = (0, 6)</text></svg><div class="diagram-label">G, Q → k ?　ECDLP</div></div></div></div></figure>
+<h3>为什么能用于 Public-key Cryptography</h3>
+<p>公开 <strong>Base point G</strong>，秘密选择 <strong>Private key k</strong>，通过 <strong>Scalar Multiplication</strong> 得到 <strong>Public key Q = kG</strong>。这里的 Multiplication 指按点的专门加法规则重复运算，不是把两个坐标分别乘以 k，也不是沿曲线走 k 步。</p>
+<p>在合适的曲线与参数下，由 k 和 G 算 Q 容易；只知道 G 和 Q，反求 k 很难，这就是 <strong>Elliptic Curve Discrete Logarithm Problem（ECDLP）</strong>。<strong>ECDH</strong> 用于 Key Agreement，<strong>ECDSA</strong> 用于 Digital Signature。足够强的 Quantum Computer 可用 <strong>Shor’s Algorithm</strong> 攻击 ECDLP，因此这些传统 ECC 方案不是 PQC。<a href="https://www.rfc-editor.org/rfc/rfc9958.html">IETF RFC 9958</a></p>
+<h2>Lattice</h2>
+<h3>从规则点阵到带 Noise 的方程</h3>
+<p>把两个不在同一直线上的 <strong>Basis vectors b₁、b₂</strong> 做整数倍组合，会得到一片规则点阵，这就是二维的 <strong>Lattice</strong>。图中的 v 是其中一个点；加入小量 <strong>Noise e</strong> 后，观测点变为 t。二维图只帮助理解 Basis 和 Noise，不能把肉眼找最近点当作 ML-KEM 的实际算法。</p>
+<p>更接近实际的入口是 <strong>Learning With Errors（LWE）</strong>：公开 A 和 t，隐藏 s，并满足 <strong>t = A·s + e (mod q)</strong>。A 可理解为一张数字表，s 是隐藏的一组数字，e 是小量 Noise；mod q 让运算在有限范围内循环。若没有 Noise，问题会更像普通方程求解；适当加入 Noise 并采用足够维度和正确参数后，恢复 s 被认为很难。</p>
+<figure><style>
+#pqc-lattice {color:var(--foreground);}
+#pqc-lattice .diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:calc(var(--font-size-base)*2);align-items:start}
+#pqc-lattice .diagram-panel{min-width:0;display:flex;flex-direction:column;gap:calc(var(--font-size-base)*.5)}
+#pqc-lattice .drawing{display:block;width:100%;max-width:370px;align-self:center;overflow:visible}
+#pqc-lattice .drawing text{fill:var(--foreground);font-family:inherit;font-size:inherit;font-weight:400}
+#pqc-lattice .drawing .subtle{fill:var(--muted-foreground)}
+#pqc-lattice .drawing .line{stroke:var(--foreground);stroke-width:1.5;fill:none}
+#pqc-lattice .drawing .grid{stroke:var(--border);stroke-width:1;fill:none}
+#pqc-lattice .drawing .dot{fill:var(--muted-foreground);opacity:.7}
+#pqc-lattice .drawing .active{fill:var(--viz-series-1)}
+#pqc-lattice .drawing .secondary{fill:var(--viz-series-3)}
+#pqc-lattice .drawing .accent-line{stroke:var(--viz-series-1);stroke-width:2;fill:none}
+#pqc-lattice .drawing .annotation{paint-order:stroke;stroke:var(--background);stroke-width:5;stroke-linejoin:round}
+#pqc-lattice .drawing .soft{fill:color-mix(in srgb,var(--viz-series-1) 9%,var(--background))}
+#pqc-lattice .diagram-label{margin-top:calc(var(--font-size-base)*.5)}
+#pqc-lattice .diagram-note{color:var(--muted-foreground)}
+</style>
+<div id="pqc-lattice"><div class="diagram-grid"><div class="diagram-panel"><h3>Basis → Lattice → Noise</h3><div class="diagram-note">2D intuition · 几何示意</div><svg class="drawing" viewBox="0 0 320 320" role="img" xmlns="http://www.w3.org/2000/svg"><title>Lattice with Basis and Noise</title><desc>Integer combinations of Basis vectors b1 and b2 form a lattice. A lattice point v is displaced by a small error e to the nearby point t. A two-dimensional drawing is not the full Module-LWE construction.</desc><circle cx="25" cy="130" r="3.6" class="dot"/><circle cx="45" cy="90" r="3.6" class="dot"/><circle cx="65" cy="50" r="3.6" class="dot"/><circle cx="35" cy="210" r="3.6" class="dot"/><circle cx="55" cy="170" r="3.6" class="dot"/><circle cx="75" cy="130" r="3.6" class="dot"/><circle cx="95" cy="90" r="3.6" class="dot"/><circle cx="115" cy="50" r="3.6" class="dot"/><circle cx="65" cy="250" r="3.6" class="dot"/><circle cx="85" cy="210" r="3.6" class="dot"/><circle cx="105" cy="170" r="3.6" class="dot"/><circle cx="125" cy="130" r="3.6" class="dot"/><circle cx="145" cy="90" r="3.6" class="dot"/><circle cx="165" cy="50" r="3.6" class="dot"/><circle cx="115" cy="250" r="3.6" class="dot"/><circle cx="135" cy="210" r="3.6" class="dot"/><circle cx="155" cy="170" r="3.6" class="dot"/><circle cx="175" cy="130" r="3.6" class="dot"/><circle cx="195" cy="90" r="3.6" class="dot"/><circle cx="215" cy="50" r="3.6" class="dot"/><circle cx="165" cy="250" r="3.6" class="dot"/><circle cx="185" cy="210" r="3.6" class="dot"/><circle cx="205" cy="170" r="3.6" class="dot"/><circle cx="225" cy="130" r="3.6" class="dot"/><circle cx="245" cy="90" r="3.6" class="dot"/><circle cx="265" cy="50" r="3.6" class="dot"/><circle cx="215" cy="250" r="3.6" class="dot"/><circle cx="235" cy="210" r="3.6" class="dot"/><circle cx="255" cy="170" r="3.6" class="dot"/><circle cx="275" cy="130" r="3.6" class="dot"/><circle cx="295" cy="90" r="3.6" class="dot"/><circle cx="265" cy="250" r="3.6" class="dot"/><circle cx="285" cy="210" r="3.6" class="dot"/><defs><marker id="lat-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="var(--foreground)"/></marker></defs><line x1="65" y1="250" x2="115" y2="250" class="line" marker-end="url(#lat-arrow)"/><line x1="65" y1="250" x2="85" y2="210" class="line" marker-end="url(#lat-arrow)"/><text x="90" y="275" class="" text-anchor="middle">b₁</text><text x="50" y="214" class="" text-anchor="start">b₂</text><text x="48" y="252" class="" text-anchor="start">0</text><circle cx="205" cy="170" r="7" class="active"/><line x1="205" y1="170" x2="221" y2="152" class="accent-line" /><path d="M215 146L227 158M227 146L215 158" class="line"/><text x="100" y="195" class="annotation" text-anchor="start">v = 2b₁ + 2b₂</text><text x="230" y="138" class="annotation" text-anchor="start">t = v + e</text><text x="240" y="169" class="annotation" text-anchor="start">e</text></svg><div class="diagram-label">● Lattice point　× Noisy point</div></div><div class="diagram-panel"><h3>Learning With Errors · LWE</h3><div class="diagram-note">许多带 Noise 的 Modular equations</div><svg class="drawing" viewBox="0 0 320 320" role="img" xmlns="http://www.w3.org/2000/svg"><title>Learning With Errors intuition</title><desc>The public matrix A, secret vector s and small error vector e produce public t modulo q. Recovering s at appropriate dimensions and parameters is the relevant hard problem.</desc><defs><marker id="lwe-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="var(--foreground)"/></marker></defs><text x="160" y="39" class="" text-anchor="middle">A · s + e (mod q) = t</text><text x="55" y="92" class="" text-anchor="middle">A</text><text x="55" y="116" class="subtle" text-anchor="middle">Public</text><rect x="37" y="140" width="7" height="7" fill="var(--muted-foreground)" opacity="0.35"/><rect x="47" y="140" width="7" height="7" fill="var(--muted-foreground)" opacity="0.5"/><rect x="57" y="140" width="7" height="7" fill="var(--muted-foreground)" opacity="0.6499999999999999"/><rect x="67" y="140" width="7" height="7" fill="var(--muted-foreground)" opacity="0.7999999999999999"/><rect x="37" y="152" width="7" height="7" fill="var(--muted-foreground)" opacity="0.5"/><rect x="47" y="152" width="7" height="7" fill="var(--muted-foreground)" opacity="0.6499999999999999"/><rect x="57" y="152" width="7" height="7" fill="var(--muted-foreground)" opacity="0.7999999999999999"/><rect x="67" y="152" width="7" height="7" fill="var(--muted-foreground)" opacity="0.35"/><rect x="37" y="164" width="7" height="7" fill="var(--muted-foreground)" opacity="0.6499999999999999"/><rect x="47" y="164" width="7" height="7" fill="var(--muted-foreground)" opacity="0.7999999999999999"/><rect x="57" y="164" width="7" height="7" fill="var(--muted-foreground)" opacity="0.35"/><rect x="67" y="164" width="7" height="7" fill="var(--muted-foreground)" opacity="0.5"/><rect x="37" y="176" width="7" height="7" fill="var(--muted-foreground)" opacity="0.7999999999999999"/><rect x="47" y="176" width="7" height="7" fill="var(--muted-foreground)" opacity="0.35"/><rect x="57" y="176" width="7" height="7" fill="var(--muted-foreground)" opacity="0.5"/><rect x="67" y="176" width="7" height="7" fill="var(--muted-foreground)" opacity="0.6499999999999999"/><text x="160" y="92" class="" text-anchor="middle">s</text><text x="160" y="116" class="subtle" text-anchor="middle">Secret</text><rect x="156" y="140" width="7" height="7" fill="var(--viz-series-1)" opacity="0.35"/><rect x="156" y="152" width="7" height="7" fill="var(--viz-series-1)" opacity="0.5"/><rect x="156" y="164" width="7" height="7" fill="var(--viz-series-1)" opacity="0.6499999999999999"/><rect x="156" y="176" width="7" height="7" fill="var(--viz-series-1)" opacity="0.7999999999999999"/><text x="265" y="92" class="" text-anchor="middle">e</text><text x="265" y="116" class="subtle" text-anchor="middle">Noise</text><rect x="261" y="140" width="7" height="7" fill="var(--muted-foreground)" opacity="0.35"/><rect x="261" y="152" width="7" height="7" fill="var(--muted-foreground)" opacity="0.5"/><rect x="261" y="164" width="7" height="7" fill="var(--muted-foreground)" opacity="0.6499999999999999"/><rect x="261" y="176" width="7" height="7" fill="var(--muted-foreground)" opacity="0.7999999999999999"/><line x1="160" y1="205" x2="160" y2="243" class="line" marker-end="url(#lwe-arrow)"/><text x="160" y="268" class="" text-anchor="middle">Public: A, t</text><text x="160" y="295" class="" text-anchor="middle">Find s ?</text></svg><div class="diagram-label">ML-KEM 使用 Module-LWE</div></div></div></div></figure>
+<p><strong>ML-KEM</strong> 使用 <strong>Module-LWE</strong> 建立 Shared Secret；<strong>ML-DSA</strong> 是另一种 Lattice-based Digital Signature。它们的用途与构造不同。当前没有已知可高效破解合适参数下这些标准方案的 Classical 或 Quantum 方法，但这不是“绝对不会被破解”的证明。<a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf">FIPS 203</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a></p>
+<h2>Hash</h2>
+<h3>把 Message 变成 Digest</h3>
+<p><strong>Cryptographic Hash Function</strong> 把 Message 映射为 Digest。例如 <strong>SHA-256</strong> 输出固定 256 bits，也就是 64 个 Hexadecimal characters。下面使用真实计算结果：UTF-8 的 Hello 和 hello 只相差 1 个 input bit，但 Digest 有 <strong>125/256 bits</strong> 不同。这展示 <strong>Avalanche Effect</strong> 的直觉；单次示例不能证明整个算法安全。</p>
+<figure><div id="pqc-hash">
+  <style>
+    #pqc-hash { color: var(--foreground); display: grid; gap: calc(var(--font-size-base, 14px) * 1.5); }
+    #pqc-hash .hash-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--font-size-base, 14px) * 2); }
+    #pqc-hash .hash-panel { display: grid; gap: calc(var(--font-size-base, 14px) * .75); min-width: 0; }
+    #pqc-hash .hash-input { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--font-size-base, 14px) * .5); }
+    #pqc-hash .hash-pipeline { display: flex; align-items: center; gap: calc(var(--font-size-base, 14px) * .5); }
+    #pqc-hash .hash-arrow { width: 16px; height: 40px; color: var(--foreground); flex: 0 0 auto; }
+    #pqc-hash .hash-bitmap { width: min(100%, 256px); height: auto; display: block; }
+    #pqc-hash .hash-one { fill: var(--viz-series-1); }
+    #pqc-hash .hash-zero { fill: color-mix(in srgb, var(--foreground) 12%, var(--background)); }
+    #pqc-hash .hash-digest { display: block; overflow-wrap: anywhere; word-break: break-all; }
+    #pqc-hash .hash-legend { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--font-size-base, 14px) * .75); }
+    #pqc-hash .hash-key { display: inline-flex; align-items: center; gap: calc(var(--font-size-base, 14px) * .4); }
+    #pqc-hash .hash-swatch { width: 10px; height: 10px; display: inline-block; }
+    #pqc-hash .hash-key-one { background: var(--viz-series-1); }
+    #pqc-hash .hash-key-zero { background: color-mix(in srgb, var(--foreground) 12%, var(--background)); }
+    #pqc-hash .hash-note { color: var(--muted-foreground); }
+    @media (max-width: 560px) { #pqc-hash .hash-panels { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <div class="hash-legend" aria-label="Input and output change">
+    <span>H → h：<strong>1 input bit</strong> 改变</span>
+    <span>本例 <strong>125 / 256 output bits</strong> 改变</span>
+  </div>
+  <div class="hash-panels">
+    <div class="hash-panel">
+      <div class="hash-input"><span>Message A</span><code>"Hello"</code><span class="hash-note">UTF-8</span></div>
+      <div class="hash-pipeline">
+        <svg class="hash-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1V36M3 30L8 36L13 30"/></svg>
+        <span>SHA-256 → Digest A</span>
+      </div>
+      <svg class="hash-bitmap" viewBox="0 0 190 190" role="img" aria-labelledby="hash-title-a hash-desc-a">
+        <title id="hash-title-a">SHA-256 Digest of Hello</title>
+        <desc id="hash-desc-a">256 bits arranged left to right, top to bottom, most significant bit first. Dark cells represent 1 and light cells represent 0. Hex digest: 185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969.</desc>
+        <defs><pattern id="pqc-hash-grid-a" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="hash-zero" width="10" height="10"/></pattern></defs>
+        <rect width="190" height="190" fill="url(#pqc-hash-grid-a)"/>
+        <path class="hash-one" d="M36 0h10v10h-10z M48 0h10v10h-10z M108 0h10v10h-10z M132 0h10v10h-10z M144 0h10v10h-10z M156 0h10v10h-10z M168 0h10v10h-10z M180 0h10v10h-10z M0 12h10v10h-10z M48 12h10v10h-10z M60 12h10v10h-10z M84 12h10v10h-10z M96 12h10v10h-10z M120 12h10v10h-10z M132 12h10v10h-10z M168 12h10v10h-10z M180 12h10v10h-10z M24 24h10v10h-10z M72 24h10v10h-10z M108 24h10v10h-10z M120 24h10v10h-10z M132 24h10v10h-10z M180 24h10v10h-10z M0 36h10v10h-10z M12 36h10v10h-10z M24 36h10v10h-10z M36 36h10v10h-10z M48 36h10v10h-10z M60 36h10v10h-10z M72 36h10v10h-10z M120 36h10v10h-10z M156 36h10v10h-10z M180 36h10v10h-10z M0 48h10v10h-10z M12 48h10v10h-10z M24 48h10v10h-10z M36 48h10v10h-10z M60 48h10v10h-10z M84 48h10v10h-10z M108 48h10v10h-10z M120 48h10v10h-10z M180 48h10v10h-10z M0 60h10v10h-10z M24 60h10v10h-10z M60 60h10v10h-10z M72 60h10v10h-10z M96 60h10v10h-10z M108 60h10v10h-10z M120 60h10v10h-10z M132 60h10v10h-10z M144 60h10v10h-10z M156 60h10v10h-10z M0 72h10v10h-10z M36 72h10v10h-10z M72 72h10v10h-10z M84 72h10v10h-10z M96 72h10v10h-10z M144 72h10v10h-10z M168 72h10v10h-10z M180 72h10v10h-10z M24 84h10v10h-10z M48 84h10v10h-10z M60 84h10v10h-10z M72 84h10v10h-10z M120 84h10v10h-10z M156 84h10v10h-10z M168 84h10v10h-10z M12 96h10v10h-10z M72 96h10v10h-10z M84 96h10v10h-10z M156 96h10v10h-10z M168 96h10v10h-10z M0 108h10v10h-10z M12 108h10v10h-10z M24 108h10v10h-10z M48 108h10v10h-10z M60 108h10v10h-10z M120 108h10v10h-10z M132 108h10v10h-10z M12 120h10v10h-10z M48 120h10v10h-10z M60 120h10v10h-10z M72 120h10v10h-10z M96 120h10v10h-10z M108 120h10v10h-10z M132 120h10v10h-10z M144 120h10v10h-10z M168 120h10v10h-10z M12 132h10v10h-10z M36 132h10v10h-10z M84 132h10v10h-10z M96 132h10v10h-10z M60 144h10v10h-10z M72 144h10v10h-10z M84 144h10v10h-10z M96 144h10v10h-10z M108 144h10v10h-10z M132 144h10v10h-10z M180 144h10v10h-10z M12 156h10v10h-10z M24 156h10v10h-10z M36 156h10v10h-10z M60 156h10v10h-10z M72 156h10v10h-10z M108 156h10v10h-10z M144 156h10v10h-10z M24 168h10v10h-10z M60 168h10v10h-10z M72 168h10v10h-10z M120 168h10v10h-10z M132 168h10v10h-10z M144 168h10v10h-10z M36 180h10v10h-10z M48 180h10v10h-10z M84 180h10v10h-10z M108 180h10v10h-10z M120 180h10v10h-10z M144 180h10v10h-10z M180 180h10v10h-10z"/>
+      </svg>
+      <code class="hash-digest">185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969</code>
+    </div>
+    <div class="hash-panel">
+      <div class="hash-input"><span>Message B</span><code>"hello"</code><span class="hash-note">UTF-8</span></div>
+      <div class="hash-pipeline">
+        <svg class="hash-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1V36M3 30L8 36L13 30"/></svg>
+        <span>SHA-256 → Digest B</span>
+      </div>
+      <svg class="hash-bitmap" viewBox="0 0 190 190" role="img" aria-labelledby="hash-title-b hash-desc-b">
+        <title id="hash-title-b">SHA-256 Digest of hello</title>
+        <desc id="hash-desc-b">256 bits arranged left to right, top to bottom, most significant bit first. Dark cells represent 1 and light cells represent 0. Hex digest: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824.</desc>
+        <defs><pattern id="pqc-hash-grid-b" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="hash-zero" width="10" height="10"/></pattern></defs>
+        <rect width="190" height="190" fill="url(#pqc-hash-grid-b)"/>
+        <path class="hash-one" d="M24 0h10v10h-10z M48 0h10v10h-10z M60 0h10v10h-10z M96 0h10v10h-10z M108 0h10v10h-10z M120 0h10v10h-10z M132 0h10v10h-10z M168 0h10v10h-10z M12 12h10v10h-10z M48 12h10v10h-10z M60 12h10v10h-10z M84 12h10v10h-10z M96 12h10v10h-10z M120 12h10v10h-10z M132 12h10v10h-10z M144 12h10v10h-10z M168 12h10v10h-10z M12 24h10v10h-10z M36 24h10v10h-10z M48 24h10v10h-10z M60 24h10v10h-10z M72 24h10v10h-10z M84 24h10v10h-10z M96 24h10v10h-10z M120 24h10v10h-10z M132 24h10v10h-10z M0 36h10v10h-10z M24 36h10v10h-10z M72 36h10v10h-10z M84 36h10v10h-10z M144 36h10v10h-10z M156 36h10v10h-10z M168 36h10v10h-10z M24 48h10v10h-10z M60 48h10v10h-10z M72 48h10v10h-10z M96 48h10v10h-10z M108 48h10v10h-10z M120 48h10v10h-10z M144 48h10v10h-10z M24 60h10v10h-10z M36 60h10v10h-10z M48 60h10v10h-10z M72 60h10v10h-10z M84 60h10v10h-10z M120 60h10v10h-10z M144 60h10v10h-10z M168 60h10v10h-10z M0 72h10v10h-10z M12 72h10v10h-10z M60 72h10v10h-10z M84 72h10v10h-10z M96 72h10v10h-10z M120 72h10v10h-10z M132 72h10v10h-10z M144 72h10v10h-10z M180 72h10v10h-10z M0 84h10v10h-10z M12 84h10v10h-10z M24 84h10v10h-10z M72 84h10v10h-10z M96 84h10v10h-10z M132 84h10v10h-10z M144 84h10v10h-10z M156 84h10v10h-10z M168 84h10v10h-10z M36 96h10v10h-10z M48 96h10v10h-10z M72 96h10v10h-10z M84 96h10v10h-10z M132 96h10v10h-10z M156 96h10v10h-10z M168 96h10v10h-10z M36 108h10v10h-10z M48 108h10v10h-10z M60 108h10v10h-10z M72 108h10v10h-10z M108 108h10v10h-10z M132 108h10v10h-10z M144 108h10v10h-10z M156 108h10v10h-10z M36 120h10v10h-10z M48 120h10v10h-10z M60 120h10v10h-10z M72 120h10v10h-10z M84 120h10v10h-10z M96 120h10v10h-10z M120 120h10v10h-10z M156 120h10v10h-10z M168 120h10v10h-10z M180 120h10v10h-10z M12 132h10v10h-10z M72 132h10v10h-10z M108 132h10v10h-10z M132 132h10v10h-10z M144 132h10v10h-10z M156 132h10v10h-10z M168 132h10v10h-10z M12 144h10v10h-10z M24 144h10v10h-10z M36 144h10v10h-10z M72 144h10v10h-10z M84 144h10v10h-10z M156 144h10v10h-10z M24 156h10v10h-10z M36 156h10v10h-10z M72 156h10v10h-10z M84 156h10v10h-10z M108 156h10v10h-10z M120 156h10v10h-10z M168 156h10v10h-10z M0 168h10v10h-10z M36 168h10v10h-10z M72 168h10v10h-10z M84 168h10v10h-10z M96 168h10v10h-10z M144 168h10v10h-10z M168 168h10v10h-10z M180 168h10v10h-10z M0 180h10v10h-10z M36 180h10v10h-10z M48 180h10v10h-10z M120 180h10v10h-10z M156 180h10v10h-10z"/>
+      </svg>
+      <code class="hash-digest">2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</code>
+    </div>
+  </div>
+  <div class="hash-legend">
+    <span class="hash-key"><span class="hash-swatch hash-key-one" aria-hidden="true"></span>bit 1</span>
+    <span class="hash-key"><span class="hash-swatch hash-key-zero" aria-hidden="true"></span>bit 0</span>
+    <span class="hash-note">每格 1 bit；按行从左到右读取；每个 Digest = 256 bits = 64 hex characters。</span>
+  </div>
+</div>
+</figure>
+<p><strong>Hash 不是 Encryption</strong>：没有一个通用的 Key 可以把 Digest Decrypt 回 Message。“指纹”是便于理解的比喻，并不意味着绝对唯一。只提供一个可以被一起替换的 Digest，也不能证明 Message 来自谁。<a href="https://csrc.nist.gov/projects/hash-functions">NIST Hash Functions</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>希望攻击者难以完成的事</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Preimage Resistance</td>
+<td>给定 Digest，找到任意一个对应的 Message</td>
+</tr>
+<tr>
+<td>Second Preimage Resistance</td>
+<td>给定一个 Message，找到另一个具有相同 Digest 的 Message</td>
+</tr>
+<tr>
+<td>Collision Resistance</td>
+<td>自由寻找两个不同、但 Digest 相同的 Message</td>
+</tr>
+</tbody></table></div>
+<p><strong>Hash-based Signature</strong> 把 Hash 与专门的签名结构组合；例如 <strong>SLH-DSA</strong> 是 Stateless Hash-Based Digital Signature。Hash 本身、一棵 Merkle Tree，或者“对 Message 做一次 Hash”，都不等于完整的 SLH-DSA。<a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a></p>
+<h2>三者的区别与 PQC 位置</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>比较项</th>
+<th>Elliptic Curve</th>
+<th>Lattice</th>
+<th>Hash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>是什么</td>
+<td>数学结构，ECC 方案的基础</td>
+<td>数学结构，许多 PQC 方案的基础</td>
+<td>Cryptographic Primitive</td>
+</tr>
+<tr>
+<td>图中直觉</td>
+<td>知道 k 容易得到 kG，反向恢复 k 很难</td>
+<td>从带 Noise 的高维关系中恢复 Secret 很难</td>
+<td>容易生成 Digest，难以找 Preimage 或 Collision</td>
+</tr>
+<tr>
+<td>常见用途或构造</td>
+<td>ECDH、ECDSA</td>
+<td>ML-KEM、ML-DSA</td>
+<td>SHA-256；Hash-based Signature 如 SLH-DSA</td>
+</tr>
+<tr>
+<td>Quantum 影响</td>
+<td>Shor’s Algorithm 威胁 ECDLP</td>
+<td>合适参数下被认为能抵抗已知 Quantum 攻击</td>
+<td>Quantum 搜索影响安全裕量；不等同于 Shor 对 ECC 的攻击</td>
+</tr>
+<tr>
+<td>本身能否直接加密文件</td>
+<td>单靠曲线不行，需要具体方案与协议</td>
+<td>单靠点阵不行；ML-KEM 建立 Shared Secret</td>
+<td>不行，Hash 没有通用的 Decrypt</td>
+</tr>
+</tbody></table></div>
+<p><strong>Grover’s Algorithm</strong> 对无结构搜索提供理想化平方根加速。以理想 n-bit Hash 的 Preimage 搜索为例，查询量从约 2ⁿ 变为约 2ⁿᐟ²；这不是实际攻击耗时，也不能直接套到 Collision 上。因此不要把 Hash 的所有安全属性概括成“统一减半”。<a href="https://www.rfc-editor.org/rfc/rfc9958.html">IETF RFC 9958</a></p>
+<h3>把基础与具体标准连起来</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>基础</th>
+<th>标准或方案</th>
+<th>负责什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Elliptic Curve</td>
+<td>ECDH / ECDSA</td>
+<td>传统 Key Agreement / Digital Signature</td>
+</tr>
+<tr>
+<td>Lattice</td>
+<td>ML-KEM · FIPS 203</td>
+<td>Key Encapsulation Mechanism，建立 Shared Secret</td>
+</tr>
+<tr>
+<td>Lattice</td>
+<td>ML-DSA · FIPS 204</td>
+<td>Digital Signature</td>
+</tr>
+<tr>
+<td>Hash</td>
+<td>SLH-DSA · FIPS 205</td>
+<td>Stateless Hash-Based Digital Signature</td>
+</tr>
+</tbody></table></div>
+<p>分享时可用这句话收束：<strong>Elliptic Curve 看点运算，Lattice 看带 Noise 的高维结构，Hash 看从 Message 到 Digest 的单向映射；PQC 选择能抵抗已知 Quantum 攻击的方案来完成不同任务。</strong></p>
+<h2>References</h2>
+<p>以下为本部分引用的一手资料。标准范围与来源核对日期：2026-12-08。</p>
+<ul>
+<li><p><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf">NIST FIPS 203 · ML-KEM</a></p>
+</li>
+<li><p><a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204 · ML-DSA</a></p>
+</li>
+<li><p><a href="https://csrc.nist.gov/pubs/fips/205/final">NIST FIPS 205 · SLH-DSA</a></p>
+</li>
+<li><p><a href="https://csrc.nist.gov/projects/hash-functions">NIST · Hash Functions</a></p>
+</li>
+<li><p><a href="https://www.rfc-editor.org/rfc/rfc9958.html">IETF RFC 9958 · Post-Quantum Cryptography for Engineers</a></p>
+</li>
+<li><p><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=934896">NIST · Cryptographic Standards in a Post-Quantum Era</a></p>
+</li>
+</ul>
+</main><nav><a href="index.html">← 课程目录</a><a href="#start">回到页首 ↑</a></nav></body></html>

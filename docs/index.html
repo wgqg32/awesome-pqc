@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9ea">
+<title>后量子密码互动课 · 密码放映室</title>
+<meta name="description" content="从一张转账单出发，认识数字签名、量子计算和后量子密码。收录 21 幕动画、互动实验、图解与六种签名算法的学习笔记。">
+<meta property="og:title" content="量子计算机来了，签名还安全吗？">
+<meta property="og:description" content="21 幕动画、转账验签实验和六种数字签名算法的图解讲义。">
+<meta property="og:image" content="https://wgqg32.github.io/awesome-pqc/assets/cover.png">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(90%,1140px);background:#fff9ea;color:#182321;font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:inherit;text-decoration:none;text-underline-offset:5px;transition:color .18s,transform .18s,box-shadow .18s}
+a:focus-visible,summary:focus-visible{outline:3px solid #026655;outline-offset:4px}
+a:hover,summary:hover{color:#05634e;text-decoration:underline}
+.skip{position:absolute;top:-100px;background:white;padding:8px}.skip:focus{top:4px}
+header,footer,.brand,.cta,.action,.row,.index-title{display:flex;align-items:center}
+header,footer,.index-title{justify-content:space-between}
+header{border-bottom:2px solid;height:80px}
+header a,summary,.action a{display:inline-flex;align-items:center;min-height:46px;cursor:pointer}
+.brand{font-size:21px;font-weight:850;gap:10px}.brand svg{width:43px}
+header a{font-weight:650}
+.intro{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:2%;padding:clamp(36px,4vw,62px) 0}
+.intro img{display:block;width:100%;height:auto}
+.kicker,.index-title span,footer{color:#495852;font-weight:650;font-size:14px}
+.kicker{display:flex;align-items:center;gap:10px;letter-spacing:.05em}
+.kicker:before{content:'';height:12px;width:12px;background:#ff895d;border:2px solid #182321;border-radius:50%}
+h1{font-size:clamp(36px,4.4vw,62px);line-height:1.24;letter-spacing:-.045em;margin:16px 0 20px;font-weight:850}
+mark{color:inherit;background:linear-gradient(transparent 69%,#ffd65a 69% 94%,transparent 94%)}
+p{margin:0}.intro p{font-size:clamp(16px,1.45vw,19px);max-width:24em;color:#394641;text-wrap:pretty}
+.cta{width:fit-content;background:#52dab2;border:2px solid #182321;box-shadow:4px 4px #182321;padding:11px 23px;border-radius:50px;margin-top:28px;font-size:18px;font-weight:750;gap:18px}
+.cta:hover{transform:translate(-1px,-2px);box-shadow:5px 6px #182321;text-decoration:none;color:inherit}
+.cta:active{transform:translate(3px,3px);box-shadow:1px 1px #182321}
+.index-title{padding:0 0 12px;border-bottom:2px solid}
+h2{margin:0;font-size:23px}
+.row{border-bottom:1px solid #d1cdbc;gap:20px;padding:11px 0}
+.num{font:bold 15px ui-monospace,monospace;width:38px;height:32px;background:#ffe5bc;display:grid;place-items:center;flex:none;border:1.5px solid;border-radius:9px}
+.row:nth-child(3) .num{background:#a9f1d8}.row:nth-child(4) .num{background:#ffb896}.row:nth-child(5) .num{background:#ffdd65}
+.topic{font-size:19px;font-weight:750;flex:0 0 12em}
+.topic a{display:flex;align-items:center;min-height:44px}
+.hint{font-size:15px;color:#4c5953;flex:1}
+.action{gap:22px;font-size:15px;font-weight:650}
+.action a{color:#065b4a}
+footer{display:block;margin:18px 0 35px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';margin-left:8px}details[open] summary:after{content:'－'}
+details div{font-size:16px;font-weight:400;max-width:50em}
+details h2{font-size:18px;margin:8px 0}
+@media(max-width:940px){
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px}
+.num{grid-row:1/3}.hint{grid-column:2}.action{grid-column:3;grid-row:1/3}
+}
+@media(max-width:700px){
+header{height:66px}header a{font-size:14px}.brand{font-size:18px;gap:6px}.brand svg{width:36px}
+.intro{grid-template-columns:1fr;gap:24px;padding:32px 0}
+.intro img{width:min(94%,400px);margin:auto}
+h1{font-size:clamp(32px,9.8vw,48px)}
+.cta{width:100%;justify-content:center;margin-top:20px}
+.row{grid-template-columns:auto 1fr;gap:0 12px;padding:12px 0 6px}
+.num{grid-row:1}.topic{font-size:18px}.hint{font-size:14px}.action{grid-column:2;grid-row:auto;gap:26px}
+h2{font-size:20px}.index-title span{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){.intro{animation:show .4s ease-out}@keyframes show{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lessons">跳到讲义目录</a>
+<header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#52dab2" d="M7 15q-1-7 6-7l22 1q6 0 6 7l-1 20q0 6-6 6l-22-1q-6 0-6-7Z"/>
+<path d="M3 13 39 4l2 8-36 9Z" fill="#ffd65a"/><path d="m11 12 6 6m4-9 6 6m4-9 6 6M16 26v3m13-3v3M19 33q4 4 8 0"/>
+</svg>密码放映室</div><a href="https://github.com/wgqg32/awesome-pqc">GitHub 仓库 ↗</a></header>
+<main>
+<section class="intro">
+<div><div class="kicker">后量子密码动画课 · 全 21 幕</div>
+<h1>量子计算机来了，<br><mark>签名还安全吗？</mark></h1>
+<p>从一张 100 元的转账单开始，看看数字签名怎样识别改动，再跟着小夏和阿橘认识后量子密码。</p>
+<a class="cta" href="pqc-share.html">观看动画课 <span aria-hidden="true">→</span></a></div>
+<img src="assets/cover.png" width="1400" height="1000" alt="小夏给阿橘的 100 元转账单通过核验">
+</section>
+<section id="lessons" aria-labelledby="lessons-title">
+<div class="index-title"><h2 id="lessons-title">讲义与实验</h2><span>AWESOME PQC</span></div>
+<div class="row"><span class="num">01</span><div class="topic"><a href="foundations.html">三种密码学基础</a></div><p class="hint">用三组图认识椭圆曲线、格与哈希。</p><div class="action"><a href="notes-foundations.html">读笔记</a><a href="foundations.html">看图解 →</a></div></div>
+<div class="row"><span class="num">02</span><div class="topic"><a href="transfer.html">转账验签实验</a></div><p class="hint">亲手改一次金额，看看原来的签名还能不能通过验证。</p><div class="action"><a href="transfer.html">做实验 →</a></div></div>
+<div class="row"><span class="num">03</span><div class="topic"><a href="pqc-plain.html">数字签名 · 白话版</a></div><p class="hint">同一张转账单，六位签名师各有一套防伪办法。</p><div class="action"><a href="notes-plain.html">读笔记</a><a href="pqc-plain.html">看讲义 →</a></div></div>
+<div class="row"><span class="num">04</span><div class="topic"><a href="pqc-professional.html">数字签名 · 专业版</a></div><p class="hint">从 RSA 到 PQC，逐步比较密钥生成、签名和验证。</p><div class="action"><a href="notes-professional.html">读笔记</a><a href="pqc-professional.html">看讲义 →</a></div></div>
+</section>
+</main>
+<footer><details><summary>关于这组学习笔记</summary><div><h2>关于 encryption algorithms</h2>
+<p>这个空间用于整理加密算法的学习笔记与工程实践，涵盖原理理解、算法选型和实际实现，积累便于查阅与复用的知识。</p>
+<ul>
+<li><p><strong>学习笔记</strong>：梳理对称加密、非对称加密及相关密码学概念，记录算法原理、特点对比、适用场景和示例。</p>
+</li>
+<li><p><strong>工程实践</strong>：沉淀常用密码库的用法、密钥管理、测试与性能验证，以及实现中遇到的问题和解决办法。</p>
+</li>
+</ul>
+</div></details></footer>
+</body></html>

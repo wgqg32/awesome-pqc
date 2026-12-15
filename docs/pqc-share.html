@@ -1,0 +1,2540 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff9ea">
+<title>量子计算机来了，签名还安全吗？ · 后量子密码动画课</title>
+<style>
+:root{--ink:#182321;--paper:#fff9ea;--orange:#ff895d;--mint:#52dab2;--sun:#ffd65a;--lilac:#b5a2ff;--muted:#52605b;--rule:#ded9c9;--font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
+body,h1,h2,p,ol,ul,figure{margin:0}
+body{min-height:100svh}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #7057c7;outline-offset:4px}
+button:disabled{opacity:.35;cursor:default}
+svg{width:1.22em;height:1.22em;vertical-align:middle;flex:none}
+b,strong{font-weight:750}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+button{transition:color .15s,background .15s,transform .15s}
+a{color:#086354;text-underline-offset:4px;text-decoration-thickness:1px}
+#app{display:grid;grid-template-rows:auto 1fr auto;margin:0 auto;width:min(91%,1350px);min-height:100svh}
+header,footer,.tools,.brand,.ctrl,.arrow,.action,.jump,.back,.dotnav,.stepbar,.side,.sidebuttons,.chapter-name{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:clamp(70px,9.4vh,96px);border-bottom:1.5px solid var(--ink)}
+.brand{gap:10px;font-size:clamp(18px,1.5vw,23px);font-weight:900;letter-spacing:-.7px}
+.brand svg{width:45px;height:44px}
+.tools{gap:clamp(14px,2.2vw,40px)}
+.tools button,.control,.dialog-close{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:15px;font-weight:600}
+.tools button svg{width:21px;height:21px}
+.tools button:hover,.control:hover,.jump:hover,summary:hover{color:#097561}
+main{display:flex;align-items:center;min-width:0;padding:clamp(18px,3.8vh,60px) 0}
+.story{display:grid;grid-template-columns: .94fr 1.06fr;align-items:center;gap:4.5%;width:100%}
+.copy{min-width:0;padding:0 0 0 1%}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:clamp(14px,1.16vw,18px);font-weight:700;letter-spacing:1px;color:var(--muted);margin-bottom:clamp(13px,2.3vh,27px)}
+.burst{width:1.28em;height:1.28em;display:inline-block;background:var(--orange);clip-path:polygon(50% 0%,59% 29%,85% 15%,71% 41%,100% 50%,71% 59%,85% 85%,59% 71%,50% 100%,41% 71%,15% 85%,29% 59%,0 50%,29% 41%,15% 15%,41% 29%)}
+h1{font-size:clamp(33px,3.67vw,55px);font-weight:900;letter-spacing:-.045em;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+h1 span{position:relative;isolation:isolate;display:inline}
+h1 span::before{content:"";position:absolute;z-index:-1;background:var(--highlight,var(--sun));inset:68% -.045em .02em;transform:rotate(-1.4deg);clip-path:polygon(0 8%,99% 0,98% 25%,100% 84%,83% 90%,74% 87%,0 100%,1% 56%)}
+.cover h1{font-size:clamp(40px,5.06vw,75px);line-height:1.25;letter-spacing:-.063em}
+.prose{margin-top:clamp(16px,2.8vh,32px);font-size:clamp(17px,1.44vw,22px);line-height:1.78;color:#36433f;text-wrap:pretty}
+.prose p+p{margin-top:.62em}
+.prose b{color:var(--ink)}
+.cover .prose{max-width:23em;font-size:clamp(18px,1.55vw,24px)}
+.jump{margin-top:clamp(18px,3.3vh,34px);gap:8px;font-size:clamp(15px,1.14vw,18px);font-weight:700;line-height:1.5;text-align:left}
+.jump span{border-bottom:1.5px dashed var(--muted)}
+.jump svg{height:22px;width:22px}
+.interactive{display:flex;gap:12px 17px;align-items:center;flex-wrap:wrap;margin-top:23px}
+.interactive .jump{margin-top:0}
+.measure{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border:1.6px solid var(--ink);border-radius:50px;background:var(--sun);font-weight:700}
+.measure:hover{background:var(--mint)}
+.h-controls{gap:8px}
+.h-controls .measure{justify-content:center;padding:9px 12px;font-size:clamp(14px,1.13vw,17px);min-height:43px}
+.h-controls .measure:not(#hGate){background:var(--paper)}
+.h-controls .measure:not(#hGate):hover{background:#e2f7ec}
+.h-controls .measure#middle[aria-checked=true]{background:var(--mint)}
+#middle::before{content:"";display:block;box-sizing:border-box;width:29px;height:17px;border:1.5px solid var(--ink);border-radius:20px;background:radial-gradient(circle at 7px center,var(--ink) 5px,transparent 5.6px)}
+#middle[aria-checked=true]::before{background:radial-gradient(circle at calc(100% - 7px) center,var(--ink) 5px,transparent 5.6px)}
+.story:has(.h-controls) .jump{margin-top:15px}
+@media(max-width:1100px){
+  .h-controls .measure{padding:8px 9px}
+  .h-controls{gap:5px}
+}
+@media(max-width:590px){
+  .story:has(.h-controls) .jump{margin-top:6px;font-size:14px}
+  .interactive.h-controls{margin-top:9px;display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:5px}
+  .h-controls .measure{padding:7px 1px;font-size:clamp(12px,3.45vw,15px);min-height:42px;gap:3px}
+  .story:has(.h-controls) .step{font-size:clamp(11px,3.27vw,14px);padding:6px 1px}
+  .story:has(.h-controls) .stepbar{gap:3px}
+}
+@media(max-width:360px){
+  .story:has(.h-controls) .ctrl,.story:has(.h-controls) .sidebuttons{gap:3px}
+  .story:has(.h-controls) .disk{width:32px;height:36px}
+}
+@media(max-width:590px){.interactive{margin-top:13px;gap:10px}.measure{font-size:14px}.interactive .jump{font-size:14px}}
+.action,.arrow,.back,.disk{justify-content:center;gap:9px;border:2px solid var(--ink);font-weight:750;border-radius:100px;color:var(--ink);white-space:nowrap}
+.action{margin-top:clamp(20px,3.8vh,40px);padding:13px 24px;font-size:clamp(17px,1.33vw,22px);background:var(--orange);box-shadow:3px 4px 0 var(--ink)}
+.action:active,.arrow:active,.disk:active,.back:active{transform:translate(1px,2px)}
+.cover-note{min-height:3.2em;margin-top:18px;font-size:clamp(15px,1.16vw,18px);color:var(--muted);line-height:1.6;max-width:28em}
+.art{min-width:0;max-width:680px;justify-self:center;width:100%}
+canvas{display:block;width:100%;height:auto;aspect-ratio:7/5}
+.stage{position:relative;isolation:isolate}
+.stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#1d312919 1.35px,transparent 1.42px) 50% 50%/19px 19px;mask-image:radial-gradient(ellipse at center,black 40%,transparent 78%)}
+.cover .stage{transform:scale(1.04)}
+.caption{display:flex;align-items:center;gap:.8em;margin:.4em 0 .54em;min-height:3.2em;font-size:clamp(16px,1.28vw,20px);line-height:1.55;font-weight:600}
+.caption .index{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-family:ui-monospace,monospace;font-size:15px;flex:none;width:31px;height:31px;border-radius:50%;font-weight:700}
+.ctrl{gap:14px;justify-content:space-between;padding-top:12px;border-top:1.5px solid var(--ink)}
+.stepbar{gap:6px;flex:1;min-width:0}
+.step{position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;flex:1;min-height:39px;padding:6px 2px;border:1.5px solid #cacbc0;font-size:clamp(13px,1.12vw,17px);line-height:1.35;border-radius:10px;color:#47534f;font-weight:650}
+.step[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:#e4efe4}
+.step::before{content:"";position:absolute;inset:0;transform:scaleX(var(--fill,0));background:var(--mint);z-index:-1;transform-origin:left}
+.step:hover{border-color:var(--ink)}
+.sidebuttons{gap:8px}
+.disk,.dialog-close{display:grid;place-items:center;width:42px;height:42px}
+.disk{border-width:1.6px}
+.disk svg{height:20px;width:20px}
+.cover-ctrl{justify-content:center;border:0}
+.cover-ctrl .control{gap:6px;color:#4a5953;font-size:14px}
+.cover-ctrl .control:hover{color:#08725e}
+footer{border-top:1.5px solid var(--ink);padding:17px 0 max(env(safe-area-inset-bottom),17px);gap:22px;min-height:85px}
+.back,.arrow{min-height:48px;padding:8px 23px;font-size:16px}
+.arrow{background:var(--ink);color:var(--paper)}
+.back{background:var(--paper)}
+.arrow svg,.back svg{height:22px;width:22px}
+.side{gap:12px}
+#counter{font:650 15px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.dotnav{gap:4px;flex:1;max-width:620px;justify-content:center}
+.dotnav button{height:42px;flex:1;display:flex;align-items:center;min-width:5px}
+.dotnav button::before{content:"";height:6px;width:100%;border-radius:4px;background:#dfded2}
+.dotnav button.past::before{background:#879990}
+.dotnav button[aria-current]::before{background:var(--ink);height:10px}
+.dotnav button:hover::before{background:#1c9f82}
+.chapter-name{font-weight:650;font-size:15px;gap:14px}
+.chapter-name::before{content:"";border-left:1px solid #b4b7aa;height:18px}
+@media(hover:hover){
+.back:not(:disabled):hover,.disk:hover,.dialog-close:hover{background:var(--mint)}
+.arrow:hover{background:#314b42}
+.action:hover{background:var(--sun);transform:translateY(-2px)}
+}
+dialog{position:fixed;border:2px solid var(--ink);border-radius:23px;padding:0;color:var(--ink);background:var(--paper);max-height:86dvh;max-width:calc(100% - 30px);width:750px;box-shadow:5px 6px var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#141e1bd1}
+dialog h2{font-size:clamp(21px,2.15vw,30px);font-weight:850;line-height:1.35}
+.dialog-head{position:sticky;z-index:2;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:20px 30px 16px;background:var(--paper);border-bottom:1px solid var(--rule)}
+.dialog-close{flex:none;border-radius:50%}
+.dialog-close svg{width:26px;height:26px}
+#dialog-body{padding:22px 30px 30px;font-size:17px;line-height:1.8}
+#dialog-body p+p,#dialog-body h3{margin-top:1em}
+#dialog-body h3{font-size:1.04em;margin-bottom:.3em}
+#dialog-body ol,#dialog-body ul{padding-left:1.29em}
+#dialog-body li{margin:6px 0}
+#dialog-body p,#dialog-body li{overflow-wrap:anywhere}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.toc button{display:flex;border-radius:9px;gap:10px;align-items:center;text-align:left;font-size:16px;padding:10px;min-height:45px;line-height:1.45}
+.toc button[aria-current]{background:var(--mint);font-weight:750}
+.toc button:hover{background:var(--sun)}
+.toc small{font:600 14px ui-monospace,monospace;color:#39554a}
+.source-list li{padding-bottom:6px}
+.keys{font-size:14px;color:var(--muted);margin-top:17px}
+body:has(dialog[open]){overflow:hidden}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:clamp(12px,2.75vw,16px);font-variant-numeric:tabular-nums}
+td,th{padding:9px 4px;text-align:right;border-bottom:1px solid #dedacc}
+td:first-child,th:first-child{text-align:left}th{background:#e3f4dd}
+@media(max-width:400px){td,th{padding:7px 1px}td:first-child{max-width:95px;overflow-wrap:anywhere}}
+.answers{display:grid;gap:12px;margin:22px 0 0}
+.answers button{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:1.7px solid var(--ink);padding:12px 15px;border-radius:13px;line-height:1.45;font-size:clamp(15px,1.3vw,19px)}
+.answers button:hover{box-shadow:2px 2px var(--ink)}
+.answers button[aria-pressed=true]{background:var(--orange)}
+.answers button.yes[aria-pressed=true]{background:var(--mint)}
+.answers b{font:700 16px ui-monospace,monospace}
+#feedback{margin-top:14px;line-height:1.6;min-height:3.2em}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.story.enter{animation:appear .32s ease-out}
+@media (min-width:901px) and (max-height:820px){
+.art:not(.cover .art){max-width:min(100%,max(420px,calc((100svh - 314px)*1.4)))}
+main{padding:16px 0}
+header{height:65px}footer{min-height:74px;padding:12px 0}
+.prose{font-size:clamp(16px,1.34vw,20px);line-height:1.68}
+h1{font-size:clamp(32px,3.41vw,50px)}
+.cover h1{font-size:clamp(37px,4.57vw,66px)}
+.cover .art{max-width:min(100%,max(420px,calc((100svh - 220px)*1.4)))}
+}
+@media(max-width:1050px){.story{gap:3%}.ctrl{gap:9px}.stepbar,.sidebuttons{gap:5px}.chapter-name{display:none}.back,.arrow{padding:7px 18px}}
+@media(max-width:900px){
+#app{width:min(89%,660px)}
+header{height:66px}.tools{gap:18px}.tools button{min-width:32px}.tools button svg{width:23px;height:23px}
+main{padding:24px 0}.story{grid-template-columns:1fr;gap:16px}.copy{padding:0}
+.eyebrow{margin-bottom:10px;font-size:14px}.prose{font-size:17px;line-height:1.65;margin-top:14px}
+.prose p+p{margin-top:8px}h1{font-size:clamp(30px,5.3vw,42px)}
+.cover h1{font-size:clamp(39px,8vw,56px)}.cover .prose{max-width:100%;font-size:18px}
+.action{margin-top:16px;font-size:16px;padding:10px 18px}
+.cover-note{margin-top:13px;min-height:0;max-width:100%}.jump{margin-top:13px;font-size:15px}
+.art,.cover .art{width:100%;max-width:550px}
+.caption{font-size:16px;min-height:3.26em}.cover-ctrl{padding:0}
+.ctrl{padding-top:10px}.step{min-height:42px}
+footer{min-height:72px;gap:14px;padding:10px 0 max(env(safe-area-inset-bottom),10px)}
+.back,.arrow{font-size:15px;min-height:44px}.cover .stage{transform:none}
+}
+@media(max-width:590px){
+#app{width:91%}.brand{font-size:17px;gap:6px}.brand svg{width:36px;height:37px}
+.tools{gap:12px}.tools button{min-width:32px;font-size:14px}.tools .optional{display:none}
+main{padding:19px 0 16px}.eyebrow{font-size:13px}.prose,.cover .prose{font-size:16px}
+.cover h1{font-size:clamp(34px,9.6vw,52px)}h1{font-size:clamp(27px,7.55vw,38px)}
+.story{gap:12px}.cover-note{font-size:14px}.caption{font-size:15px}.caption .index{height:27px;width:27px;font-size:14px}
+.step{font-size:13px}.ctrl{gap:8px}.disk{width:39px;height:39px}.stepbar{gap:4px}
+.dotnav{display:none}.chapter-name{display:flex;font-size:13px;gap:8px}.side{gap:8px}
+#counter{font-size:13px}.arrow,.back{padding:8px 15px;font-size:14px;gap:6px}.back{width:44px;padding:0}.back span{display:none}
+footer{gap:9px}.toc{grid-template-columns:1fr}.dialog-head{padding:13px 15px}#dialog-body{padding:15px 17px 24px;font-size:16px}
+}
+@media(max-width:375px){.chapter-name{display:none}.ctrl{gap:5px}.step{font-size:12px}.tools{gap:5px}.stepbar{gap:3px}.disk{width:36px;height:36px}}
+@media(max-width:590px){
+header{height:58px}main{padding:14px 0 12px}.eyebrow{margin-bottom:8px}
+.prose{margin-top:10px;line-height:1.58}.story{gap:8px}.jump{margin-top:10px}
+.caption{margin:.2em 0 .33em}.ctrl{padding-top:7px}.answers{gap:8px;margin-top:12px}
+.answers button{padding:11px 13px}#feedback{margin-top:9px;min-height:0}
+footer{min-height:64px;padding:8px 0 max(env(safe-area-inset-bottom),8px)}
+}
+.comparison{width:100%;max-width:1190px;min-width:0;margin:auto;--highlight:var(--sun)}
+.comparison .eyebrow{margin-bottom:clamp(6px,1.1vh,12px)}
+.comparison h1{font-size:clamp(30px,3.3vw,50px)}
+.comparison h1 span{white-space:nowrap}
+.table-frame{margin:clamp(14px,2.9vh,32px) 4px 0 0;overflow:hidden;border:2px solid var(--ink);border-radius:18px;background:#fffef8;box-shadow:4px 4px var(--ink)}
+.comparison table{margin:0;table-layout:fixed;font-size:clamp(16px,1.38vw,21px);line-height:1.42}
+.comparison th,.comparison td{padding:clamp(8px,1.42vh,17px) clamp(10px,1.5vw,25px);text-align:left;vertical-align:middle;background:none;border-bottom:1px solid #dfded2}
+.comparison thead th{background:var(--ink);color:var(--paper);font-size:.94em;border:0;letter-spacing:.025em}
+.comparison th:first-child{width:15%;white-space:nowrap}
+.comparison th:nth-child(2){width:24%}
+.comparison th:nth-child(3){width:33%}
+.comparison tbody th{font-weight:800}
+.comparison tbody tr:nth-child(4)>*{border-top:2px solid var(--ink)}
+.comparison tbody tr:last-child>*{border-bottom:0}
+.comparison .threat{display:inline-block;background:#ffe298;min-width:4.85em;border-radius:.55em;text-align:center;font-size:.92em;font-weight:800;padding:.16em .35em;line-height:1.38}
+.comparison .shor{background:#cec3ff}
+.comparison .effect,.comparison .method{margin-left:.7em;color:#34433e}
+.comparison .effect{font-size:.94em}
+.comparison .estimate{font-size:1.1em;white-space:nowrap;font-weight:680;letter-spacing:.01em}
+.comparison sup{font-size:.75em;line-height:0}
+.comparison .caution{color:#975100}
+.comparison .margin{color:#05654e}
+.comparison .critical{color:#af3822}
+.comparison td:last-child span,.comparison strong{white-space:nowrap}
+.comparison-foot{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:clamp(14px,2.7vh,28px);font-size:clamp(14px,1.12vw,16px);color:var(--muted)}
+.comparison-foot .jump{margin:0;color:var(--ink);font-size:inherit}
+@media(max-width:1100px){
+  .comparison th,.comparison td{padding-inline:10px}
+  .comparison .effect,.comparison .method{margin-left:.5em;font-size:.92em}
+  .comparison .example{display:none}
+  .comparison th:nth-child(3){width:36%}
+}
+@media(max-width:900px){
+  .comparison table{font-size:16px}
+  .comparison th,.comparison td{padding:9px 8px}
+  .comparison th:first-child{width:17%}
+  .comparison th:nth-child(2){width:22%}
+  .comparison th:nth-child(3){width:32%}
+  .comparison .effect,.comparison .method{display:block;margin:4px 0 0;font-size:.9em}
+}
+@media(max-width:690px){
+  .comparison h1{font-size:clamp(22px,5.7vw,29px);letter-spacing:-.05em}
+  .comparison .eyebrow{font-size:clamp(12px,3.1vw,14px);letter-spacing:0;gap:6px}
+  .table-frame{border-radius:13px;box-shadow:3px 3px var(--ink)}
+  .comparison table{font-size:clamp(13px,3.48vw,16px)}
+  .comparison th,.comparison td{padding:clamp(6px,.96vh,11px) 4px;text-wrap:pretty;line-height:1.38}
+  .comparison th:first-child{width:21%}
+  .comparison th:nth-child(2){width:22%}
+  .comparison th:nth-child(3){width:31%}
+  .comparison .qualifier{display:none}
+  .comparison .effect,.comparison .method{font-size:max(12px,.9em);margin-top:3px}
+  .comparison .estimate{font-size:1.03em}
+  .comparison-foot{font-size:clamp(12px,3.4vw,15px)}
+  .comparison-foot .jump{min-height:32px;gap:5px}
+}
+@media(max-width:370px){
+  .comparison th,.comparison td{padding:6px 3px;font-size:12px}
+  .comparison thead th{letter-spacing:0}
+  .comparison .effect,.comparison .method{font-size:11.7px}
+  .comparison h1{font-size:21px}
+  .comparison .threat{min-width:4.65em;font-size:11.7px}
+}
+@media(max-width:690px) and (max-height:700px){
+  .comparison-foot{gap:8px 10px;margin-top:13px}
+  .comparison .effect,.comparison .method{margin-top:1px}
+  .table-frame{margin-top:10px}
+  .comparison td,.comparison th{padding-block:5px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+@media print{header,footer,.ctrl,.action,.jump,.dotnav{display:none!important}#app{display:block;width:100%}.story{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<button class="brand" id="home" aria-label="密码放映室，返回开场">
+<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#52dab2" d="M7 15q-1-7 6-7l22 1q6 0 6 7l-1 20q0 6-6 6l-22-1q-6 0-6-7Z"/>
+<path d="M3 13 39 4l2 8-36 9Z" fill="#ffd65a"/><path d="m11 12 6 6m4-9 6 6m4-9 6 6M16 26v3m13-3v3M19 33q4 4 8 0"/>
+</svg>密码放映室</button>
+<div class="tools">
+<button id="contents"></button><button id="sources"></button><button id="screen"></button>
+</div>
+</header>
+<main id="page"></main>
+<footer>
+<div class="side"><span id="counter"></span><span id="chapter" class="chapter-name"></span></div>
+<nav class="dotnav" id="track" aria-label="选择章节"></nav>
+<div class="sidebuttons"><button id="prev" class="back" aria-label="上一幕"></button><button id="next" class="arrow"></button></div>
+</footer>
+</div>
+<dialog id="more" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="dialog-close" aria-label="关闭"></button></div><div id="dialog-body"></div></dialog>
+<noscript>请用启用了 JavaScript 的浏览器打开这份动画讲义。</noscript>
+<script>
+"use strict";
+
+
+const ink='#182321',paper='#fff9ea',white='#fffef8',mint='#52dab2',orange='#ff895d',sun='#ffd65a',purple='#b5a2ff';
+const tau=2*Math.PI;
+const clamp=x=>Math.min(1,Math.max(0,x));
+function smooth(x){x=clamp(x);return x*x*(3-2*x)}
+function place(x,y,scale,angle,draw){
+  c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);draw();c.restore();
+}
+function paint(fill,stroke=ink,width=3){
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+}
+function box(x,y,w,h,r,fill,stroke=ink,width=3){
+  c.beginPath();c.roundRect(x,y,w,h,r);paint(fill,stroke,width);
+}
+function oval(x,y,rx,ry,fill,stroke=ink,width=3){
+  c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau);paint(fill,stroke,width);
+}
+function line(coords,col=ink,width=3,dash=[]){
+  c.save();c.beginPath();c.setLineDash(dash);
+  for(let j=0;j<coords.length;j+=2)c.lineTo(coords[j],coords[j+1]);
+  paint(null,col,width);c.restore();
+}
+function path(data,fill,stroke=ink,width=3){
+  const shape=new Path2D(data);
+  if(fill){c.fillStyle=fill;c.fill(shape)}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(shape)}
+}
+function words(s,x,y,size=23,color=ink,weight=700,align='center'){
+  c.font=weight+' '+size+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y);
+}
+function pill(s,x,y,w,fill=mint,size=22){
+  box(x-w/2,y-23,w,46,23,fill,ink,2.5);words(s,x,y-1,size);
+}
+function glint(x,y,s,fill=sun,angle=.1){
+  place(x,y,s,angle,()=>path('M0 -20 Q2 -3 17 0 Q3 2 0 20 Q-3 2 -17 0 Q-3 -2 0 -20 Z',fill,ink,2.6/s));
+}
+function glow(x,y,col=sun){
+  for(let j=-1;j<=1;j++)place(x,y,1,.53*j,()=>line([0,-19,0,-31],col,5));
+}
+function arrow(x1,y1,x2,y2,col=ink,dotted=false){
+  line([x1,y1,x2,y2],col,3,dotted?[6,8]:[]);
+  place(x2,y2,1,Math.atan2(y2-y1,x2-x1),()=>line([-11,-7,0,0,-11,7],col,3.6));
+}
+function mark(x,y,r,ok){
+  oval(x,y,r,r,ok?mint:orange,ink,3);
+  place(x,y,r/25,0,()=>line(ok?[-11,0,-3,8,12,-10]:[-9,-9,9,9],ink,5));
+  if(!ok)line([x-r*.36,y+r*.36,x+r*.36,y-r*.36],ink,r*.2);
+}
+function friend(x,y,s,col,feel='happy',lean=0){
+  place(x,y,s,lean,()=>{
+    line([-14,20,-17,36,-24,36],ink,4);line([13,20,19,36,26,36],ink,4);
+    path('M-28 -1 Q-48 -7 -41 -18 M28 -1 Q49 10 40 17',null,ink,4);
+    if(col===mint){
+      path('M-33 10 Q-35 -29 -9 -32 Q17 -40 29 -15 Q43 18 21 26 Q5 32 -13 28 Q-32 29 -33 10 Z',mint,ink,3.5);
+      path('M-6 -32 Q-7 -48 -22 -43 Q-21 -33 -6 -32 Q-3 -46 10 -44 Q10 -33 -6 -32Z',sun);
+    }else{
+      path('M-30 -4 L-21 -33 Q-19 -37 -13 -33 L-3 -26 L12 -28 L21 -36 Q25 -39 26 -31 L32 -3 Q42 28 0 28 Q-39 30 -30 -4Z',col,ink,3.5);
+    }
+    for(const j of [-1,1]){oval(j*11,-4,2.8,5.5,ink,null);oval(j*19,6,4.5,2.7,'#ff7355',null)}
+    if(feel==='wow')oval(0,9,4,6,ink,null);
+    else if(feel==='sad')path('M-6 12 Q0 4 6 12',null,ink,3);
+    else path('M-6 6 Q0 15 6 6',null,ink,3);
+  });
+}
+function key(x,y,s=1,fill=sun,angle=0){
+  place(x,y,s,angle,()=>{
+    path('M-12 -7 A20 20 0 1 0 -12 7 L1 7 L1 16 L11 16 L11 7 L21 7 L21 14 L32 14 L32 -7Z',fill);
+    oval(-34,0,5,5,paper,ink,2.5);
+  });
+}
+function lock(x,y,s=1,fill=sun,open=false){
+  place(x,y,s,0,()=>{
+    place(open?-10:0,open?-8:0,1,open?-.4:0,()=>path('M-16 0 L-16 -17 A16 16 0 0 1 16 -17 L16 0',null,ink,7));
+    box(-26,-6,52,39,8,fill);
+    oval(0,9,5,5,ink,null);line([0,10,0,20],ink,5);
+  });
+}
+function envelope(x,y,s=1,col=white){
+  place(x,y,s,0,()=>{
+    box(-55,-36,110,72,8,col);line([-51,32,0,-8,51,32]);
+    path('M-54 -32 L-4 6 Q0 9 4 6 L54 -32',col);
+  });
+}
+function stamp(x,y,s,angle=0){
+  place(x,y,s,angle,()=>{
+    path('M-23 12 C-8 -19 -36 -18 -36 -45 C-35 -83 36 -83 36 -45 C36 -18 8 -19 23 12 Z',orange,ink,4);
+    path('M-23 -45 Q-22 -58 -7 -60',null,'#ffcbab',5);
+    box(-55,6,110,26,7,sun,ink,4);box(-48,32,96,10,3,ink);
+  });
+}
+function receipt(t){
+  const finalQuiz=index===slides.length-1;
+  const changed=finalQuiz||tampered;
+  const u=finalQuiz?1:clamp(t/3);
+  const bad=changed&&u>.3;
+  const bop=Math.sin(u*tau);
+  place(287,205,1,-.17,()=>oval(0,0,222,169,'#cdc3ff',ink,3));
+  c.save();c.translate(281,209);c.rotate(-.38);c.beginPath();
+  c.ellipse(0,0,274,88,0,0,tau);c.setLineDash([11,10]);paint(null,ink,2.4);c.restore();
+  glint(61,87,1.05+.1*bop);glint(474,49,1.34,orange,.23);glint(527,185,.8,white);
+  glint(375,355,.98,mint);glint(142,342,.67,sun);
+  const thump=Math.sin(clamp((u-.3)*4)*Math.PI);
+  place(275,210+thump*5,1,-.09,()=>{
+    box(-157,-115,326,237,16,ink);
+    box(-163,-123,326,237,16,white,ink,4);
+    box(-141,-104,21,25,5,mint);line([-135,-97,-127,-97,-127,-85],ink,2);
+    words('转账单',-108,-92,21,ink,800,'left');
+    line([58,-90,129,-90],ink,2.6,[2,5]);
+    line([-138,-65,138,-65],ink,2.2,[8,7]);
+    words('小夏   →   阿橘',-137,-40,21,ink,650,'left');
+    words(bad?'¥ 1,000':'¥ 100',-139,11,52,ink,900,'left');
+    if(bad)path('M-55 43 Q-6 37 52 41',null,'#db572b',5);
+    line([-130,65,-42,65],ink,3);line([-130,80,-70,80],ink,3);
+    if(u>.38||u<.05||finalQuiz){
+      const unmarked=finalQuiz&&chosen<0;
+      place(92,48,1,.27,()=>{
+        const col=unmarked?'#544298':bad?'#c84124':'#037255';
+        oval(0,0,50,50,white,col,4);oval(0,0,43,43,null,col,1.9);
+        words(unmarked?'？':bad?'未通过':'核验',0,-5,unmarked?44:22,col,850);
+        if(!unmarked)words(bad?'×':'✓',0,21,25,col,900);
+      });
+    }
+  });
+  if(!finalQuiz&&!bad){
+    const press=smooth(u*3.1)-smooth((u-.38)*3);
+    stamp(369-9*press,83+120*press+4*bop,.92,.2-.23*press);
+  }else{glint(351,50,1.14,sun)}
+  friend(84,271+5*bop,1.62,mint,bad?'wow':'happy',-.18);
+  friend(470,285-5*bop,1.68,orange,bad?'sad':'happy',.17);
+  if(bad)words('!',507,201,39,ink,900);
+}
+function letter(t){
+  const i=Math.min(2,Math.floor(t)),p=smooth((t-i)*1.8);
+  friend(82,232,1.4,mint);friend(479,232,1.4,orange);
+  words('小夏',82,322);words('阿橘',479,322);
+  arrow(86,121,465,121,ink,true);
+  const x=i===0?174+212*p:280;
+  envelope(x,160,1.58,i===0?purple:white);
+  if(i===0){lock(x,175,1.12,sun,p<.3);pill('只有收件人能读',280,47,218,sun)}
+  if(i===1){
+    key(150,74,.92,mint,-.26);words('私钥',80,55);
+    words('¥ 100',280,194,23);
+    stamp(301,56+53*Math.sin(p*Math.PI),.78);
+    if(p>.46)mark(335,187,23,true);
+    pill('内容 + 签名',280,295,179,mint);
+  }
+  if(i===2){
+    key(419,72,1,mint,-.23);words('公钥',489,55);
+    const changed=p>.55;
+    words(changed?'¥ 1,000':'¥ 100',280,194,23);
+    mark(347,184,24,!changed);pill(changed?'金额被改过':'原文验签通过',280,295,203,changed?orange:mint);
+  }
+}
+function timeline(t){
+  const i=Math.min(2,Math.floor(t)),p=smooth((t-i)*1.36);
+  const left=['今天','今天','先升级'][i],right=['将来','将来','再切换'][i];
+  pill(left,101,64,140,purple);pill(right,458,64,140,sun);
+  arrow(187,64,371,64,ink,true);
+  if(i===0){
+    box(29,163,143,102,9,mint);box(42,176,117,26,5,white);line([90,189,112,189],ink,4);
+    box(42,215,117,34,5,white);line([90,232,112,232],ink,4);
+    envelope(105+p*343,151+19*Math.sin(Math.PI*p),.97,purple);
+    lock(450,213,1.28,sun,p>.82);
+    words('加密病历',101,317);words('保密期内被读到',451,317,22);
+  }else if(i===1){
+    box(39,138,126,125,17,purple);box(53,153,98,76,8,white);key(104,192,.78);
+    oval(102,246,5,5,ink,null);stamp(329+90*p,157,.78,.21);
+    arrow(358,224,208,224,ink,true);envelope(423-232*p,232,.87,white);
+    mark(450-232*p,252,19,false);
+    words('旧设备仍信任它',107,317,22);words('伪造更新包',448,317,22);
+  }else{
+    for(let j=0;j<3;j++){
+      const x=102+j*178;
+      box(x-48,151,96,104,12,white);
+      line([x-29,174,x+30,174],ink,3);line([x-29,191,x+5,191],ink,3);
+      words(['软件','设备','证书'][j],x,314);
+      if(p>j*.34)mark(x+21,232,26,true);
+      if(j<2)arrow(x+61,199,x+115,199);
+    }
+  }
+}
+// The opening example deliberately uses 01. Each new preparation samples two
+// independent, equally weighted qubits. A repeated read uses the recorded state.
+let measurements=[];
+function prepareExample(){
+  measurements=[
+    {round:1,bits:'01',action:'首次测量'},
+    {round:1,bits:'01',action:'原样再读'}
+  ];
+}
+function recordMeasurement(prepare){
+  if(t<2.26&&measurements.length===2&&measurements[1].action==='原样再读')measurements.pop();
+  const previous=measurements.at(-1);
+  const result=prepare
+    ? {round:previous.round+1,bits:Math.floor(Math.random()*4).toString(2).padStart(2,'0'),action:'重新准备'}
+    : {round:previous.round,bits:previous.bits,action:'原样再读'};
+  measurements.push(result);
+  run(false,3);
+  const prefix='第 '+result.round+' 轮读到 '+result.bits+'。';
+  let explanation='用相同的方法立刻再读，结果和刚才一样。';
+  if(prepare){
+    explanation=result.bits===previous.bits?'重新准备后也可能碰巧和上一次相同。':'重新准备后，这一次的读数变了。';
+  }
+  get('cue').textContent=prefix+explanation;
+}
+function quantumComputer(t){
+  const stage=Math.min(2,Math.floor(t));
+  const time=t-stage;
+  if(stage===2){
+    // The first record comes from the measurement in step two.
+    const total=time<.26?1:measurements.length;
+    const first=Math.max(0,total-4);
+    const count=total-first;
+    const height=80+count*56;
+    const y=213-height/2;
+    const incoming=smooth((time-.26)*3.2);
+    pill('普通电脑已存 '+total+' 条',280,40,263,sun);
+    box(35,y+5,500,height,18,ink);
+    box(30,y,500,height,18,white);
+    words('轮次',95,y+36,21);words('怎么读',221,y+36,21);
+    words('A',352,y+36,23);words('B',408,y+36,23);
+    line([49,y+61,511,y+61],ink,2,[7,6]);
+    for(let i=first;i<total;i++){
+      const row=measurements[i],lastRow=i===total-1;
+      const cy=y+91+(i-first)*56;
+      c.save();
+      if(lastRow&&total>1){
+        c.globalAlpha=incoming;
+        c.translate(0,10*(1-incoming));
+        box(43,cy-25,474,50,12,'#e4f6ec',null);
+      }
+      words('第 '+row.round+' 轮',95,cy,21);
+      words(row.action,221,cy,22);
+      for(let j=0;j<2;j++){
+        const x=352+j*56;
+        box(x-20,cy-20,40,40,9,j?purple:mint,ink,2);
+        words(row.bits[j],x,cy-1,26);
+      }
+      if(lastRow)mark(477,cy,16,true);
+      c.restore();
+    }
+    if(total<=2)words('两个读数合成一条记录',280,352,23);
+    if(total>4)words('显示最近 4 条',280,386,20);
+    return;
+  }
+  const measured=stage===1;
+  const read=smooth(time*2.6);
+  const transfer=smooth((time-.37)*2.45);
+  const pulse=measured?1:smooth(time*2.8);
+  for(let j=0;j<9;j++){
+    const x=148+33*j;
+    line([x,23,x,177],ink,6);
+  }
+  box(110,36,340,128,19,ink);
+  box(118,44,324,112,14,'#33413f',null);
+  for(let j=0;j<2;j++){
+    const x=202+j*156;
+    const fill=j?purple:mint;
+    words(j?'B':'A',x-55,99,25,white,800);
+    oval(x,100,40,40,fill,ink,3);
+    if(measured&&read>.47){
+      words(j,x,97,41,ink,850);
+    }else{
+      const rotation=1.5*pulse+time*1.4;
+      place(x,100,1,rotation,()=>{
+        oval(0,0,32,13,null,ink,2.4);
+        oval(0,0,13,32,null,ink,2.4);
+        oval(0,0,5,5,white,ink,2);
+        oval(32,0,4,4,sun,ink,2);
+      });
+    }
+  }
+  if(!measured){
+    glint(67,84,1.15,sun);
+    glint(490,123,.84,orange);
+    words('测量前，四种可能',280,223,25);
+    for(let j=0;j<4;j++){
+      const x=85+130*j;
+      const s=smooth((time-.07-j*.12)*3.5);
+      c.save();c.globalAlpha=s;c.translate(0,14*(1-s));
+      box(x-51,266,102,103,16,white);
+      words(['00','01','10','11'][j],x,296,33);
+      words('25%',x,342,23);
+      c.restore();
+    }
+  }else{
+    for(let j=0;j<2;j++){
+      const x=202+j*156;
+      arrow(x,186,x,236,ink,true);
+    }
+    box(100,254,360,123,16,white);
+    words(transfer===1?'记录已保存':'写入普通电脑',280,346,23);
+    if(read>.47){
+      for(let j=0;j<2;j++){
+        const x=202+156*j+(j===0?47:-47)*transfer,y=194+99*transfer;
+        box(x-24,y-24,48,48,9,j?purple:mint);
+        words(j,x,y-1,30);
+      }
+    }
+    if(transfer===1)mark(376,294,20,true);
+  }
+}
+function routes(t){
+  const i=Math.min(2,Math.floor(t)),p=smooth((t-i)*1.45);
+  const labels=['分享秘密','格签名','哈希签名'];
+  const names=['ML-KEM','ML-DSA / FN-DSA','SLH-DSA'];
+  [mint,sun,purple].forEach((col,j)=>{
+    const y=67+130*j;
+    const x=176+(j===i?12*p:0);
+    box(9,y-50,541,100,19,j===i?col:white,ink,j===i?4:2);
+    if(j===0)key(66,y,.93,white,-.48);
+    if(j===1){
+      for(let a=0;a<3;a++)for(let b=0;b<3;b++)oval(43+a*20,y-20+b*20,4.5,4.5,ink,null);
+      glint(75,y+10,.65,white);
+    }
+    if(j===2){
+      line([39,y+18,64,y-17,89,y+18]);oval(64,y-17,10,10,mint);
+      oval(39,y+18,10,10,sun);oval(89,y+18,10,10,orange);
+    }
+    words(labels[j],x,y,23);
+    arrow(257,y,287,y);
+    words(names[j],417,y,j===1?23:27);
+  });
+}
+function fruit(x,y,pear){
+  place(x,y,1,0,()=>{
+    path(pear?'M0 -30 C19 -30 13 -13 25 1 C45 33 -42 36 -25 1 C-10 -18 -20 -30 0 -30Z':'M0 -19 C37 -39 43 20 12 27 Q0 23 -13 27 C-45 20 -36 -39 0 -19Z',pear?sun:orange);
+    path('M0 -22 Q-3 -41 12 -42',null,ink,3);path('M1 -26 Q16 -43 25 -31 Q20 -17 1 -26Z',mint);
+    oval(-8,1,2.3,4,ink,null);oval(8,1,2.3,4,ink,null);path('M-4 10 Q0 14 4 10',null,ink,2);
+  });
+}
+function noise(t){
+  const i=Math.min(2,Math.floor(t)),p=smooth((t-i)*1.35);
+  if(i<2){
+    for(let j=0;j<2;j++){
+      const y=105+j*107;
+      box(30,y-49,500,96,16,white);
+      fruit(93,y+3,false);words(j?'× 2':'× 3',151,y,24);words('+',205,y,31);
+      fruit(260,y+4,true);words(j?'× 1':'× 5',320,y,24);
+      words('=',368,y,29);
+      const base=j?7:21;
+      const changed=i===1&&p>.26+j*.32;
+      box(392,y-30,119,60,12,changed?orange:mint,ink,2);
+      words((base+(changed?(j?-1:1):0))+' 元',451,y,27);
+    }
+    if(i===0){pill(p>.3?'苹果 2 元，梨 3 元':'算一算单价',280,326,291,sun)}
+    else pill('误差一加，单价就难猜了',280,326,330,orange);
+  }else{
+    const cx=280,cy=170,r=118;
+    oval(cx,cy,r+25,r+25,white);
+    for(let j=0;j<12;j++){
+      const a=tau*j/12,x=cx+r*Math.sin(a),y=cy-r*Math.cos(a);
+      if([11,0,1,2].includes(j))oval(x,y,21,21,j===2?mint:sun,null);
+      words(j,x,y,22);
+    }
+    const theta=(-1+3*p)*tau/12;
+    arrow(cx,cy,cx+90*Math.sin(theta),cy-90*Math.cos(theta));
+    oval(cx,cy,8,8,purple);pill('11 + 3  →  2',280,357,206,mint);
+  }
+}
+function kem(t){
+  const i=Math.min(2,Math.floor(t)),p=smooth((t-i)*1.5);
+  friend(92,241,1.52,mint);friend(468,241,1.52,orange);
+  words('小夏',92,325);words('阿橘',468,325);
+  key(473,112,.98,orange,-.1);words('私钥',471,59);
+  if(i===0){
+    arrow(399,182,165,182,ink,true);
+    key(367-260*p,112,1.03,purple,.06);
+    words('公钥',367-260*p,58);
+  }else{
+    key(92,113,1,purple,.06);words('公钥',90,59);
+    arrow(167,192,386,192,ink,true);
+    const x=i===1?174+203*p:377;
+    if(i===1||p<.65){
+      envelope(x,188,1.02,sun);lock(x,193,.54,white,i===2&&p>.2);
+    }
+    if(p>.1||i===2)pill('秘密 ●◆●',155,367,167,mint);
+    if(i===2&&p>.62){
+      pill('秘密 ●◆●',405,367,167,mint);
+      words('=',280,366,36);mark(280,168,39,true);glow(280,113,ink);
+    }
+  }
+}
+function chain(t){
+  const i=Math.min(2,Math.floor(t)),p=clamp((t-i)*1.29);
+  const current=i===0?Math.floor(8*p):i===1?3:3+Math.floor(p*5);
+  pill(['算到链尾','签数字 3','从第 3 格继续'][i],280,75,222,[sun,purple,mint][i]);
+  for(let j=0;j<9;j++){
+    const x=40+j*60;
+    if(j<8)line([x+20,194,x+40,194],ink,3);
+    const active=j<=current&&(j>=3||i===0);
+    box(x-22,164,44,60,11,j===3&&i>0?purple:active?mint:white);
+    words(j,x,193,24);
+    if(j===current)arrow(x,122,x,151);
+  }
+  words('起点',41,257,21);words('链尾',519,257,21);
+  if(i===0)words('每一步都做一次哈希',280,317,24);
+  if(i===1){key(220,299,1,purple);arrow(280,299,337,299);friend(397,304,1.04,orange)}
+  if(i===2){words((current-3)+' / 5 步',280,311,26);if(current===8)mark(387,311,25,true)}
+}
+function wallet(t){
+  const i=Math.min(2,Math.floor(t)),p=smooth((t-i)*1.6);
+  [mint,purple,orange].forEach((col,j)=>{
+    const x=100+180*j;
+    friend(x,76,1.05,col);box(x-39,134,78,44,12,col);
+    words('份额',x,155,21);
+    if(i>0&&j!==1){
+      mark(x+45,90,17,true);const x2=x+(280-x)*(i===2?1:p);
+      line([x,184,x2,184+61*(i===2?1:p)],ink,3,[5,6]);
+    }
+  });
+  if(i===0)pill('3 人中至少 2 人同意',280,290,284,sun);
+  else{
+    pill('一份 ECDSA 签名',280,266,268,mint);
+    if(i===2){
+      arrow(280,293,280,322);
+      box(105,331,350,49,10,purple);
+      words('链上按 ECDSA 规则验签',280,354,22);
+    }
+  }
+}
+function backup(t){
+  const i=Math.min(2,Math.floor(t)),p=smooth((t-i)*1.32);
+  const count=i===0?Math.floor(3*p):3;
+  function ticket(x,y,col,text){
+    box(x-66,y-55,132,110,14,col);
+    line([x-43,y+22,x+43,y+22],ink,2,[6,6]);
+    words(text,x,y-13,30);line([x-23,y+36,x+23,y+36],ink,3);
+  }
+  for(let j=0;j<3;j++){
+    const x=107+173*j;
+    ticket(x,155,white,'第 '+(j+1)+' 张');
+    if(j<count)place(x,190,1,-.1,()=>{box(-45,-17,90,34,5,mint);words('用过',0,-1,21)});
+  }
+  if(i===0)pill('下一张  '+(count+1)+' 号',280,316,203,mint);
+  if(i===1){
+    arrow(280,290,280,229,ink);
+    pill('旧备份指向 2 号',280,324,248,orange);
+    if(p>.42)mark(332,103,27,false);
+  }
+  if(i===2){
+    box(40,75,480,160,16,'#fff9eab8',null);
+    place(280,280-28*p,1,-.05,()=>{
+      box(-158,-53,327,115,18,ink);
+      box(-163,-60,326,115,18,purple);
+      words('备用的无状态签名',0,-17,26);words('5,777 字节',0,22,22);
+    });if(p>.5)mark(430,190,31,true);
+  }
+}
+function upgrade(t){
+  const i=Math.min(2,Math.floor(t)),p=smooth((t-i)*1.48);
+  if(i===0){
+    for(let j=0;j<3;j++){
+      const y=82+115*j;
+      box(78,y-39,403,78,13,white);box(100,y-20,40,40,9,sun);
+      words(['谁负责升级？','要保密多少年？','哪些设备最难换？'][j],174,y,23,ink,700,'left');
+      if(p>j*.32)line([109,y,118,y+9,137,y-12],ink,4);
+    }
+  }else{
+    const shift=i===2?76*p:0;
+    box(96,80,368,240,16,white);words('软件更新包',280,128,29);
+    line([127,171,433,171],ink,2,[8,8]);
+    if(i===1||p<.3){
+      oval(204,240,55,55,sun);words('旧签名',204,240,23);
+      if(i===1&&p>.25)mark(247,201,18,true);
+    }
+    oval(356-shift,240,55,55,mint);words('新签名',356-shift,240,23);
+    if(p>.65||i===2)mark(399-shift,201,18,true);
+    words(i===1?'两份都要验过':'新规则已就位',280,364,22);
+  }
+}
+
+// One real-valued qubit, measured in the computational basis.
+// Each trial starts at |0>. Repainting a frame never resamples a trial.
+const lab={stop:null,duration:0,batchStep:-1,runs:[]};
+const hTransform=([a,b])=>[(a+b)*Math.SQRT1_2,(a-b)*Math.SQRT1_2];
+function gateTrial(step){
+  let state=[1,0],middle=null;
+  const read=()=>Math.random()<Math.min(1,state[0]**2)?0:1;
+  if(step>=1)state=hTransform(state);
+  if(step===3){
+    middle=read();
+    state=middle?[0,1]:[1,0];
+  }
+  const input=state;
+  if(step>=2)state=hTransform(state);
+  const p=Math.round(state[0]**2*100);
+  return {middle,input,state,prob:[p,100-p],result:read()};
+}
+function startLab(batchStep=-1){
+  lab.stop=null;lab.batchStep=batchStep;
+  lab.runs=[0,1,2,3].map(step=>{
+    const shots=Array.from({length:step===batchStep||(step>=2&&batchStep>=2)?100:1},()=>gateTrial(step));
+    const zeros=[0];
+    for(const shot of shots)zeros.push(zeros[zeros.length-1]+(shot.result===0?1:0));
+    return {shots,zeros};
+  });
+}
+function gateAction(action){
+  const current=Math.min(3,Math.floor(t));
+  let step=current;
+  if(action==='gate')step=current<2?current+1:0;
+  if(action==='middle')step=current===3?2:3;
+  // Switching conditions keeps the same two 100-trial samples for comparison.
+  const keepPair=action==='middle'&&lab.batchStep>=2;
+  if(!keepPair)startLab(action==='batch'?step:-1);
+  lab.stop=stepFinish(step);
+  lab.duration=action==='batch'||keepPair?2450:step===3?3900:step===2?3150:1950;
+  priorStep=-1;
+  const animate=!reduced.matches&&(step!==0||action==='batch');
+  run(animate,animate?step:lab.stop);
+}
+const hNavy='#142733',hMuted='#b4cad1',hFirst='#53dfba',hSecond='#ff9c72';
+function hKey(x,y,lit,push){
+  const floor=lit?ink:'#a6ada4', cap=lit?sun:'#fffbed';
+  place(x,y,1,0,()=>{
+    box(-26,-21,52,50,11,lit?'#e89640':'#dddacb',floor,2.6);
+    box(-26,-26+push*6,52,48,11,cap,floor,2.6);
+    line([-16,-19+push*6,12,-19+push*6],lit?'#fff2af':white,2.3);
+    words('H',0,-4+push*6,30,floor,900);
+  });
+}
+function hCircuit(step,u,mid,batch){
+  const over=step===3,measure=over&&u>=.33,reached=over?u>=.59:step===2&&u>=.19;
+  const first=step>=2||step===1&&u>=.17;
+  const running=over?u*1.31:step===2?.62+u*.7:step===1?.08+u*.69:0;
+  const tick=x=>clamp(1-8*Math.abs(running-x));
+  const positions=[43,139,268,397,508];
+  const inactive='#99a39a';
+  for(let k=0;k<4;k++){
+    const x=positions[k],x2=positions[k+1];
+    const from=x+[25,28,67,28][k],to=x2-[34,71,34,46][k];
+    const on=[first,first,reached,reached&&u>.72][k];
+    line([from,37,to,37],on?ink:inactive,2.5);
+    line([to-7,32,to,37,to-7,42],on?ink:inactive,2.5);
+  }
+  oval(44,40,24,24,ink);
+  oval(43,37,24,24,mint);
+  words('0',43,35,28);
+  hKey(139,36,first,tick(.21));
+  box(206,16,124,42,21,over?(measure?purple:'#e9dfff'):paper,over?ink:inactive,2.2);
+  words(over?(measure&&!batch?'测到 '+mid:'中途测量'):'中途不测',268,35,21,over?ink:'#53655d');
+  hKey(397,36,reached,tick(.76));
+  box(470,15,76,44,21,reached&&u>=.72?mint:white,reached&&u>=.72?ink:inactive,2.4);
+  words('读数',508,35,21,reached&&u>=.72?ink:'#5d6e68');
+}
+// A stylized atom and two available energy levels, not electron paths.
+function atomIntro(u){
+  const wobble=3*Math.sin(u*tau);
+  place(122,148+wobble,1,0,()=>{
+    oval(0,0,96,73,'#e3d9ff',null);
+    for(const angle of [-.62,.62,1.57]){
+      place(0,0,1,angle,()=>{
+        oval(0,0,79,28,null,ink,2.8);
+        const phase=u*tau+angle*3.5;
+        oval(Math.cos(phase)*79,Math.sin(phase)*28,7.5,7.5,sun,ink,2.3);
+      });
+    }
+    oval(-1,2,26,26,ink);oval(-2,-1,26,26,orange);
+    oval(-11,-11,6,4,'#ffc69a',null);
+    glint(-85,-48,.8,sun);glint(87,39,.68,mint);
+  });
+  arrow(241,207,241,92,'#607168');
+  for(const j of [0,1]){
+    const y=j?111:187;
+    line([267,y+21,523,y+21],j?'#91a297':ink,2.8);
+    oval(296,y-3,23,23,j?paper:mint,j?'#91a297':ink,2.4);
+    words(j,296,y-5,25,j?'#69796e':ink);
+    words(j?'高能级':'低能级',374,y-6,22,j?'#626f66':ink);
+    if(!j){
+      box(426,y-23,95,34,16,sun,ink,2);
+      words('当前状态',474,y-7,19);
+    }
+  }
+}
+function hAmplitude(x,base,len,col){
+  const height=Math.abs(len);
+  if(height<1.5){oval(x,base,4.8,4.8,col,ink,2);return}
+  place(x,base,1,len>0?0:Math.PI,()=>{
+    const tip=Math.min(height*.46,16),head=Math.min(height*.42,12),stem=head*.45;
+    path('M'+(-stem)+' 0 V'+(-height+tip)+' H'+(-head)+' L0 '+(-height)+' L'+head+' '+(-height+tip)+' H'+stem+' V0Z',col,ink,2.3);
+  });
+}
+function equalBranches(step,u,shot,batch){
+  const measured=step===3&&u>=.33, applied=step===3?u>=.59:u>=.17;
+  const mid=measured?shot.middle:0;
+  const p=smooth((u-(step===3?.59:.17))/.22);
+  const cy=154;
+  const left=measured?'测到 '+mid:step===3?'叠加态':'从 0 开始';
+  const hint=measured?(batch?'首轮中途读数':'中途读数'):step===3?'第一次 H 后':'初始状态';
+  box(14,116,154,88,20,ink);
+  box(11,111,154,88,20,measured?purple:mint,ink,2.7);
+  words(hint,88,132,19);words(left,88,169,26,ink,850);
+  line([166,cy,214,cy],ink,3);
+  if(step===3&&!measured){
+    box(203,131,64,46,12,purple);
+    words('测',235,152,23);
+  }else hKey(235,cy,applied,Math.sin(Math.PI*p));
+  const ready=step===3&&!measured?1:p;
+  for(const j of [0,1]){
+    const y=j?198:111,col=j?orange:mint;
+    const faint=measured&&!applied&&j!==mid;
+    const d='M264 154 C307 154 301 '+y+' 352 '+y;
+    path(d,null,'#c3c8b9',3);
+    if(ready>0||measured&&!applied&&!faint)path(d,null,j?'#c45331':'#128665',3.6);
+    oval(376,y,21,21,faint?'#eeeadd':col,faint?'#aaa899':ink,2.5);
+    words(j,376,y-2,24,faint?'#777b74':ink);
+    if(ready>0){
+      const negative=measured&&mid===1&&j===1;
+      // Show one actual trajectory. The probability is independent of its sign.
+      const len=47*ready;
+      hAmplitude(437,y+(negative?-1:1)*len/2,negative?-len:len,col);
+      words('50%',500,y-2,24);
+    }else if(measured)words(faint?'0%':'100%',475,y-2,24,faint?'#777b74':ink);
+    else words(j?'0%':'100%',475,y-2,24);
+    if(ready>0&&ready<1){
+      oval(264+87*ready,154+(y-154)*smooth(ready),7,7,col,ink,2);
+    }
+  }
+}
+function addAmplitudes(u){
+  const enter=smooth((u-.04)/.21),sum=smooth((u-.32)/.33);
+  for(const j of [0,1]){
+    const y=j?198:111;
+    const col=j?orange:mint;
+    box(10,y-38,535,77,19,j?'#ffe1cc':'#ccf5e6',ink,2.2);
+    words('通向 '+j,65,y-1,23);
+    const height=29*enter;
+    hAmplitude(143,y+height/2,height,mint);
+    words('+',175,y-3,26);
+    hAmplitude(207,y+(j?-1:1)*height/2,j?-height:height,orange);
+    arrow(248,y,296,y,ink);
+    if(sum>0){
+      if(!j){
+        hAmplitude(347,y+29*sum,58*sum,mint);
+      }else{
+        oval(347,y,6*sum,6*sum,ink,null);
+      }
+    }
+    words(j?'反向抵消':'同向相加',458,y-2,23,ink,800);
+    if(sum>0&&sum<1){
+      c.save();c.globalAlpha=1-smooth((sum-.70)/.30);
+      const dy=height/2*(1-sum);
+      hAmplitude(143+204*sum,y+dy+(j?height/2:height)*sum,height,mint);
+      hAmplitude(207+140*sum,y+(j?-1:1)*dy-(j?height/2:0)*sum,j?-height:height,orange);
+      c.restore();
+    }
+  }
+}
+function labFrame(step,u){
+  const {shots,zeros}=lab.runs[step];
+  const shot=shots[0],batch=shots.length>1;
+  // A measurement between gates selects one input to the second H.
+  const changed=step===1?u>=.17:step===2?u>=.65:step===3?u>=.59:true;
+  const showMiddle=step===3&&u>=.33&&u<.59;
+  const prob=changed?shot.prob:showMiddle?(shot.middle?[0,100]:[100,0]):step===1?[100,0]:[50,50];
+  const start=[.05,.37,.65,.72][step];
+  const n=batch?Math.floor(clamp((u-start)/(.95-start))*100):step>=2&&u>=.79?1:0;
+  return {shot,batch,n,prob,counts:[zeros[n],n-zeros[n]]};
+}
+function hProbabilities(step,frame){
+  const {shot,prob,n,batch,counts}=frame;
+  box(11,248,539,145,20,ink);
+  box(7,243,539,145,20,hNavy,ink,2.5);
+  words('读数',48,266,19,hMuted);
+  words('理论概率',230,266,20,hMuted);
+  words(batch?'模拟 '+n+' 次':n?'本次测量':'如果现在测量',464,266,19,hMuted);
+  line([24,284,528,284],'#496374',1.5);
+  line([385,295,385,374],'#496374',1.5);
+  for(const j of [0,1]){
+    const y=310+46*j,col=j?hSecond:hFirst;
+    words(j,48,y-1,26,col,850);
+    box(86,y-10,200,20,10,'#365060',null);
+    if(prob[j])box(86,y-10,2*prob[j],20,10,col,null);
+    words(prob[j]+'%',334,y-2,24,white,800);
+    if(batch)words(counts[j]+' 次',465,y-2,23,counts[j]?col:hMuted);
+    else if(!n)words(prob[j]===100?'一定读到':!prob[j]?'不会读到':'机会一半',465,y-1,20,prob[j]?col:hMuted);
+  }
+  if(n&&!batch){
+    const col=shot.result?hSecond:hFirst;
+    box(425,294,78,74,17,col,null);
+    words(shot.result,464,326,46,ink,900);
+  }
+}
+function qubit(t){
+  const step=Math.min(3,Math.floor(t)),u=t-step,frame=labFrame(step,u);
+  hCircuit(step,u,frame.shot.middle,frame.batch);
+  if(step===0)atomIntro(u);
+  else if(step===2)addAmplitudes(u);
+  else equalBranches(step,u,frame.shot,frame.batch);
+  hProbabilities(step,frame);
+}
+function updateGateControls(step,u){
+  const {shot,batch,n,counts,prob}=labFrame(step,u);
+  const gate=get('hGate'),toggle=get('middle'),cue=get('cue');
+  const prose=page.querySelector('.prose'), recap=step===3&&u>=.79;
+  if((prose.dataset.recap==='true')!==recap){
+    const copy=recap?activeStory().takeaway:activeStory().copy;
+    prose.innerHTML=copy.map(p=>'<p>'+p+'</p>').join('');
+    prose.dataset.recap=String(recap);
+  }
+  const next=['按一次 H','再按一次 H','从 0 重来','从 0 重来'][step];
+  if(gate.textContent!==next)gate.textContent=next;
+  if(toggle.getAttribute('aria-checked')!==String(step===3))toggle.setAttribute('aria-checked',String(step===3));
+  let msg=activeStory().cues[step];
+  if(step===3&&u>=.33&&u<.59)msg='这次中途读到 '+shot.middle+'，量子比特就停在 '+shot.middle+'。现在让它再经过一次 H 门。';
+  if(step===3&&u>=.59)msg='中途测到 '+shot.middle+'，原来的叠加态就消失了。再按 H，新的两支箭头又一样长。';
+  if(batch){
+    const desc=['从 0 开始，直接测量','只按一次 H 就测量','连按两次 H，中途不测','两次 H 之间测一次'][step];
+    msg=n===100?desc+'。100 次里读到 0 共 '+counts[0]+' 次，读到 1 共 '+counts[1]+' 次。':
+      desc+'。每次都从 0 开始，模拟 100 次。';
+    if(step>=2&&n===100){
+      const withRead=lab.runs[3].zeros[100];
+      msg='各做 100 次。中途不测，最后全是 0。中途测一次，最后有 '+withRead+' 次是 0，'+(100-withRead)+' 次是 1。';
+    }
+  }
+  if(cue.textContent!==msg)cue.textContent=msg;
+  const desc='第 '+(step+1)+' 步。'+msg+' 读到 0 的概率为 '+prob[0]+'%，读到 1 的概率为 '+prob[1]+'%。'+
+    (n&&!batch?'本次读到 '+shot.result+'。':'');
+  const canvas=get('art');
+  if(canvas.getAttribute('aria-label')!==desc)canvas.setAttribute('aria-label',desc);
+}
+
+// Scene 4: the light is an analogy. The four amplitudes below use a common
+// scale factor of 2, so a unit arrow has probability 1/4.
+let matchingKey=2;
+const keyNames='ABCD';
+const redKey='#ff735f',glass='#87ebde';
+function opticalPlate(u){
+  const light=['#ff7877','#ffae5e','#ffe26d','#6deab2','#75beff'];
+  const start=245,end=308;
+  const clock=u*2.75;
+  const shift=smooth((u-.23)/.28);
+  box(8,12,544,373,27,ink);
+  box(5,7,544,373,27,'#142733',ink,3);
+  words('一束白光',107,39,22,white);
+  words('特殊材料',276,39,22,glass);
+  words('穿过之后',438,39,22,white);
+  // A single white beam above the five separate traces of its components.
+  const glowBeam=c.createLinearGradient(0,60,0,128);
+  glowBeam.addColorStop(0,'#d7f5ff00');glowBeam.addColorStop(.5,'#dbfbffaa');glowBeam.addColorStop(1,'#d7f5ff00');
+  path('M89 81 L507 58 L507 129 L89 104 Z',glowBeam,null);
+  line([92,93,506,93],'#ffffff65',22);
+  line([92,93,506,93],white,9);
+  for(let j=0;j<4;j++){
+    const x=104+((u*2.1+j*.25)%1)*400;
+    line([x,89,x+5,93,x,97],'#80bfcf',2.5);
+  }
+  place(64,93,1,0,()=>{
+    box(-38,-15,51,30,8,mint);
+    box(-25,-19,17,7,3,sun);
+    path('M6 -15 L26 -25 L33 -25 L33 25 L26 25 L6 15 Z',sun);
+    oval(33,0,6,24,white,ink,2);
+    for(let j=0;j<3;j++)line([-28+j*9,-6,-28+j*9,6],ink,2.4);
+  });
+  line([29,135,527,135],'#577080',1.6,[3,7]);
+  for(let j=0;j<5;j++){
+    const y=162+41*j;
+    words('红橙黄绿蓝'[j],36,y,20,light[j],750);
+    line([59,y,522,y],'#cedbf12c',1.5);
+    const wavelength=89-j*6;
+    const phase=x=>tau*((x-59)/wavelength-clock*89/wavelength);
+    const wave=(from,to,offset)=>{
+      const pts=[];
+      for(let x=from;x<=to;x+=1.6){
+        const p=phase(x)+offset*smooth((x-start)/(end-start));
+        pts.push(x,y-12.5*Math.sin(p));
+      }
+      return pts;
+    };
+    if(!j)line(wave(end+1,524,0),'#f6f8fa99',2.8,[4,5]);
+    line(wave(59,524,j?0:Math.PI*shift),light[j],j?3.6:4.6);
+  }
+  // Translucent slab with two visible edges. Wave crests move through it.
+  path('M245 68 L259 56 H309 L295 68 Z','#97f7edb0',glass,2);
+  path('M295 68 L309 56 V326 L295 338 Z','#83efef62',glass,2);
+  box(245,68,50,270,3,'#7ee9e755',glass,2);
+  line([253,79,253,327],'#e5fff7b0',2.2);
+  line([263,91,283,75],'#ebfffa',3);
+  line([265,105,285,89],'#ebfffa',2);
+  line([114,357,157,357],white,2.6,[5,6]);
+  words('虚线表示红光原来的位置',304,357,20,white);
+}
+function searchKey(x,y,i,fill,angle=0){
+  const cuts=['h-8v10h-9v-10h-13','h-4v6h-9v-6h-6v9h-7v-9h-4',
+    'h-6v11h-10v-11h-7v6h-7v-6','h-4v6h-8v-6h-5v11h-8v-11h-5'];
+  place(x,y,1,angle,()=>{
+    const shape='M-5 -7 H38 L44 0 L38 7 '+cuts[i]+' H-5 A20 20 0 1 1 -5 -7Z';
+    c.save();c.translate(1.2,2.8);path(shape,ink,ink,2.6);c.restore();
+    path(shape,fill,ink,2.6);
+    oval(-29,0,6.2,6.2,paper,ink,2.5);
+    line([3,-1,32,-1],ink,1.9);
+    path('M-35 -10 Q-30 -15 -21 -14',null,white,2.2);
+  });
+}
+function magnitudeArrow(x,y,len,col,rot=0){
+  const h=Math.abs(len);
+  if(h>2){
+    place(x,y,1,rot+(len<0?Math.PI:0),()=>{
+      const a=Math.min(h*.35,18),w=Math.min(13,h*.28),b=Math.min(5.5,w*.52);
+      path('M'+(-b)+' 0 V'+(-h+a)+' H'+(-w)+' L0 '+(-h)+' L'+w+' '+(-h+a)+' H'+b+' V0Z',col,ink,2.4);
+    });
+  }
+  oval(x,y,6.5,6.5,col,ink,2.4);
+}
+function keySearch(t){
+  const u=Math.max(0,t-1),stage3=u>=1,red=smooth((u-.38)*3.25);
+  const mirror=smooth((u-1.02)*5),flip=smooth((u-1.29)/.405),won=smooth((u-1.72)*6);
+  const unit=55,origin=244,mid=origin-unit*.5;
+  const amplitudes=Array.from(keyNames,(_,i)=>i===matchingKey?-1:1);
+  const mean=amplitudes.reduce((sum,n)=>sum+n,0)/4;
+  const result=amplitudes.map(n=>2*mean-n);
+  const name=keyNames[matchingKey];
+  const progress=smooth((u-.15)*3.9);
+  const banner=!stage3?(u<.42?'四把钥匙，哪把能开锁？':'查询 1 次，翻转 '+name+' 的箭头'):
+    (flip<1?'把平均线当作镜面':'查询 1 次，选中 '+name);
+  const width=!stage3?354:310;
+  box(280-width/2+3,11,width,49,24,ink);
+  box(280-width/2,7,width,49,24,won>.1?mint:stage3?glass:sun,ink,2.7);
+  lock(280-width/2+32,31,.52,won>.1?sun:white,won>.1);
+  words(banner,300,30,23);
+  if(won>.1){
+    glint(96,36,won*.9,sun);
+    glint(466,30,won*.72,redKey,-.2);
+  }
+  // The same horizontal pulse reaches all four labels at once.
+  if(progress>0&&progress<1){
+    c.save();c.globalAlpha=Math.sin(progress*Math.PI);
+    const y=66+174*progress;
+    box(53,y-14,479,28,13,'#75ebd5a0',null);
+    line([54,y,531,y],'#07846f',2.4);c.restore();
+  }
+  for(let i=0;i<4;i++){
+    const x=105+122*i,hit=i===matchingKey;
+    c.save();c.translate(0,10*(1-smooth(u*6)));
+    const fill=hit&&red>.1?redKey:sun;
+    if(hit&&won>0){
+      c.save();c.globalAlpha=won;
+      box(x-55,63,110,62,20,'#ffeeab',null);
+      glint(x-46,76,.56,orange);glint(x+47,107,.53,mint);
+      c.restore();
+    }
+    searchKey(x,86,i,fill,hit?-Math.sin(won*Math.PI)*.27:0);
+    words(keyNames[i],x,121,23);
+    c.restore();
+  }
+  for(const h of [-1,0,1,2]){
+    const y=origin-h*unit;
+    if(h===2&&!stage3)continue;
+    line([53,y,532,y],h===0?ink:'#d7d2c2',h===0?2.3:1.5,h===0?[]:[4,6]);
+    words(h===0?'0':h<0?'−1':'+'+h,27,y,19,ink,650);
+  }
+  if(mirror>0){
+    c.save();c.globalAlpha=mirror;
+    line([55,mid,531,mid],'#b5e9dd',12);
+    line([55,mid,531,mid],'#08735d',2.7,[8,6]);
+    box(2,mid-14,54,28,9,glass,ink,1.8);words('0.5',29,mid-1,19);
+    for(let j=0;j<3;j++){
+      const x=135+j*122;
+      line([x,mid+5,x+8,mid-5],white,2.8);
+    }
+    c.restore();
+  }
+  for(let i=0;i<4;i++){
+    const hit=i===matchingKey,x=105+122*i;
+    const col=hit&&red>.05?redKey:mint;
+    const start=amplitudes[i],finish=result[i];
+    if(stage3&&mirror>0){
+      c.save();c.globalAlpha=mirror*(1-.54*won);
+      const y0=origin-unit*start,y1=origin-unit*finish;
+      line([x+20,y0,x+20,y1],'#506661',1.9,[3,5]);
+      line([x+11,y0,x+26,y0],ink,2);
+      line([x+11,y1,x+26,y1],ink,2);
+      oval(x+20,mid,3.8,3.8,ink,null);
+      c.restore();
+    }
+    const amp=stage3?start+(finish-start)*flip:1;
+    magnitudeArrow(x,origin,amp*unit,col,stage3||!hit?0:Math.PI*red);
+    const reflected=flip===1;
+    const chance=(reflected?finish*finish:1)*25;
+    const changing=flip>0&&flip<1;
+    box(x-46,319,92,45,15,reflected?(hit?mint:'#f1eee4'):white,ink,2.4);
+    words(changing?'···':chance+'%',x,340,25,ink,800);
+  }
+  words(!stage3?'此时测量，每把机会相同':won>.1?'干涉后，只有一把能被测到':'箭头尖翻到镜面另一侧',291,383,20);
+}
+function groverIntro(t){
+  if(t<1){opticalPlate(t);return}
+  const fade=smooth((t-1)*9);
+  if(fade<1){c.save();c.globalAlpha=1-fade;opticalPlate(1);c.restore()}
+  c.save();c.globalAlpha=fade;keySearch(t);c.restore();
+}
+
+function oldKeys(t) {
+  const ink = '#182321', cream = '#FFF9EA', mint = '#52DAB2';
+  const purple = '#B5A2FF', orange = '#FF895D', yellow = '#FFD65A';
+  const stage = Math.min(2, Math.floor(t)), time = t - stage;
+  const ease = x => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3;
+  function label(s, x, y, size = 23) {
+    c.fillStyle = ink;
+    c.font = '700 ' + size + 'px "PingFang SC", "Noto Sans CJK SC", sans-serif';
+    c.fillText(s, x, y);
+  }
+  function paint(fill, width = 3) {
+    c.fillStyle = fill;
+    c.fill();
+    c.lineWidth = width;
+    c.strokeStyle = ink;
+    c.stroke();
+  }
+  function card(x, y, w, h, fill) {
+    c.beginPath();
+    c.roundRect(x - w / 2, y - h / 2, w, h, 13);
+    paint(fill);
+  }
+  function dot(x, y, r, fill) {
+    c.beginPath();
+    c.arc(x, y, r, 0, 2 * Math.PI);
+    paint(fill);
+  }
+  function line(x1, y1, x2, y2, width = 3, color = ink) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    c.moveTo(x1, y1);
+    c.lineTo(x2, y2);
+    c.stroke();
+  }
+  c.save();
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.lineJoin = c.lineCap = 'round';
+  if (stage === 0) {
+    label('RSA · 小整数示例', 280, 30, 26);
+    card(107, 94, 83, 57, purple);
+    label('61', 107, 94, 31);
+    label('×', 178, 94, 31);
+    card(248, 94, 83, 57, yellow);
+    label('53', 248, 94, 31);
+    label('=', 319, 94, 31);
+    c.save();
+    c.globalAlpha *= ease(time / 0.13);
+    card(422, 94, 135, 57, mint);
+    label('3233', 422, 94, 32);
+    c.restore();
+    // Only selected trials are shown. Every remainder is computed from the example.
+    const divisors = [2, 7, 13, 53];
+    for (let i = 0; i < divisors.length; i++) {
+      const d = divisors[i], rem = 3233 % d, y = 168 + i * 58;
+      const u = ease((time - 0.15 - i * 0.17) / 0.13);
+      c.save();
+      c.globalAlpha *= u;
+      c.translate(0, 5 * (1 - u));
+      if (rem === 0) card(280, y, 422, 53, mint);
+      label('3233 ÷ ' + d, 176, y, 25);
+      label(rem ? '余 ' + rem : '= 61', 350, y, 25);
+      if (rem) {
+        line(438, y - 7, 452, y + 7, 5, orange);
+        line(438, y + 7, 452, y - 7, 5, orange);
+      } else {
+        line(434, y, 442, y + 8, 5);
+        line(442, y + 8, 457, y - 10, 5);
+      }
+      c.restore();
+    }
+  } else if (stage === 1) {
+    // On y² = x³ − x + 1 the secant y = 2x − 1 meets the curve at x = 0, 1, 3.
+    const X = x => 182 + 94 * x, Y = y => 218 - 24 * y;
+    label('合并两个点 · 几何示意', 280, 29, 25);
+    c.save();
+    c.setLineDash([7, 8]);
+    line(27, Y(0), 534, Y(0), 2);
+    c.restore();
+    const root = -1.324717957244746;
+    c.beginPath();
+    for (let j = -320; j <= 320; j++) {
+      const x = root + (3.49 - root) * (j / 320) ** 2;
+      const y = Math.sign(j) * Math.sqrt(Math.max(0, x ** 3 - x + 1));
+      if (j === -320) c.moveTo(X(x), Y(y));
+      else c.lineTo(X(x), Y(y));
+    }
+    c.strokeStyle = ink;
+    c.lineWidth = 7;
+    c.stroke();
+    c.strokeStyle = purple;
+    c.lineWidth = 3.5;
+    c.stroke();
+    const secant = ease((time - 0.05) / 0.32);
+    if (secant > 0) {
+      const x = -1.27 + 4.69 * secant;
+      line(X(-1.27), Y(-3.54), X(x), Y(2 * x - 1), 4);
+    }
+    dot(X(0), Y(-1), 9, yellow);
+    label('P', X(0) - 23, Y(-1) + 34, 26);
+    dot(X(3), Y(5), 9, mint);
+    label('Q', X(3) - 37, Y(5) - 21, 26);
+    c.save();
+    c.globalAlpha *= ease((time - 0.37) / 0.1);
+    dot(X(1), Y(1), 9, orange);
+    label('第三个交点', 206, 125, 22);
+    line(230, 145, X(1) - 9, Y(1) - 12, 2);
+    c.restore();
+    const flip = ease((time - 0.54) / 0.25);
+    if (flip > 0) {
+      const y = Y(1 - 2 * flip);
+      line(X(1), Y(1) + 7, X(1), y, 4);
+      dot(X(1), y, 9, mint);
+    }
+    c.save();
+    c.globalAlpha *= ease((time - 0.78) / 0.12);
+    line(X(1), Y(-1) + 14, X(1), 286, 2);
+    card(X(1), 315, 135, 49, mint);
+    label('P + Q', X(1), 315, 26);
+    c.restore();
+  } else {
+    label('从 0 出发，每次加 G', 280, 34, 26);
+    const points = [[95, 135], [217, 135], [339, 135], [461, 135],
+                    [461, 283], [339, 283], [217, 283], [95, 283]];
+    const progress = Math.min(7, time * 9);
+    for (let i = 1; i < points.length; i++) {
+      const [ax, ay] = points[i - 1], [bx, by] = points[i];
+      const u = ease(progress - i + 1);
+      c.save();
+      c.globalAlpha *= 0.28;
+      c.setLineDash([4, 8]);
+      line(ax, ay, bx, by, 3);
+      c.restore();
+      if (u === 0) continue;
+      line(ax, ay, ax + (bx - ax) * u, ay + (by - ay) * u);
+      // The sole and heel mark a single addition.
+      c.save();
+      c.translate((ax + bx) / 2, (ay + by) / 2);
+      c.rotate(Math.atan2(by - ay, bx - ax) + (i % 2 ? 0.13 : -0.13));
+      c.scale(u, u);
+      c.beginPath();
+      c.ellipse(5, 0, 10, 7, 0, 0, 2 * Math.PI);
+      paint(orange, 2);
+      c.beginPath();
+      c.ellipse(-11, 0, 4, 6, 0, 0, 2 * Math.PI);
+      paint(orange, 2);
+      c.restore();
+    }
+    for (let i = 0; i < points.length; i++) {
+      const [x, y] = points[i], lit = progress >= i;
+      const color = i === 0 ? yellow : i === 7 ? mint : purple;
+      dot(x, y, lit ? 17 : 12, lit ? color : cream);
+      if (lit) {
+        const name = i === 0 ? '0' : i === 7 ? 'Q = 7G' : i + 'G';
+        label(name, x, y + (i < 4 ? -44 : 47), 23);
+      }
+    }
+    label(progress < 7 ? '走了几步？' : '共 7 步', 280, 209, 27);
+  }
+  c.restore();
+}
+
+function interference(t) {
+  const ink = '#182321', cream = '#FFF9EA', mint = '#52DAB2';
+  const colors = [mint, '#FF895D', '#B5A2FF', '#FFD65A'];
+  const stage = Math.min(2, Math.floor(t)), time = t - stage;
+  const ease = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+  function label(s, x, y, size = 23) {
+    c.fillStyle = ink;
+    c.font = '700 ' + size + 'px "PingFang SC", "Noto Sans CJK SC", sans-serif';
+    c.fillText(s, x, y);
+  }
+  function shape(fill) {
+    c.fillStyle = fill;
+    c.fill();
+    c.strokeStyle = ink;
+    c.lineWidth = 3;
+    c.stroke();
+  }
+  function circle(x, y, r, fill) {
+    c.beginPath();
+    c.arc(x, y, r, 0, 2 * Math.PI);
+    shape(fill);
+  }
+  function arrow(x, y, length, color, size) {
+    if (Math.abs(length) < 2) return;
+    c.save();
+    c.translate(x, y);
+    c.scale(Math.sign(length), 1);
+    const w = Math.abs(length), h = Math.min(size, w * 0.4);
+    c.beginPath();
+    c.moveTo(0, -h * 0.4);
+    c.lineTo(w - h, -h * 0.45);
+    c.lineTo(w - h, -h);
+    c.lineTo(w, 0);
+    c.lineTo(w - h, h);
+    c.lineTo(w - h, h * 0.42);
+    c.lineTo(0, h * 0.4);
+    c.closePath();
+    shape(color);
+    c.restore();
+  }
+  c.save();
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.lineJoin = c.lineCap = 'round';
+  if (stage < 2) {
+    const cancel = stage === 1;
+    label(cancel ? '第 2 号节拍' : '第 4 号节拍', 280, 30, 28);
+    for (let i = 0; i < 4; i++) {
+      const x = 85 + 130 * i;
+      const dir = cancel && i % 2 ? -1 : 1;
+      const u = ease((time - i * 0.155) / 0.22);
+      circle(x, 98, 37, cream);
+      arrow(x - dir * 24, 98, dir * 48, colors[i], 13);
+      label('第 ' + (4 * i + 1) + ' 格', x, 159, 21);
+      if (cancel) {
+        // Offset the returning arrows to keep both directions visible.
+        arrow(280 - dir * 84, 204 + i * 29, dir * 168 * u, colors[i], 12);
+      } else {
+        arrow(76 + i * 102, 238, 102 * u, colors[i], 20);
+      }
+    }
+    if (cancel) {
+      c.save();
+      c.setLineDash([3, 7]);
+      c.lineWidth = 2;
+      c.strokeStyle = ink;
+      c.beginPath();
+      for (const x of [196, 364]) {
+        c.moveTo(x, 189);
+        c.lineTo(x, 305);
+      }
+      c.stroke();
+      c.restore();
+    } else {
+      arrow(76, 296, 408 * ease((time - 0.56) / 0.23), mint, 19);
+    }
+    c.globalAlpha *= ease((time - 0.64) / 0.16);
+    label(cancel ? '相消，振幅为 0' : '相长，振幅增大', 280, 352, 26);
+  } else {
+    label(hasMeasured?'本次测到 '+sample:'16 种候选节拍', 280, 38, 26);
+    const base = 287, height = 159 * ease(time / 0.42);
+    for (let k = 0; k < 16; k++) {
+      const x = 53 + k * 31;
+      if (k % 4 === 0) {
+        c.beginPath();
+        c.moveTo(x - 14, base);
+        c.lineTo(x - 13, base - height);
+        c.lineTo(x + 13, base - height);
+        c.lineTo(x + 14, base);
+        c.closePath();
+        shape(hasMeasured && k===sample?sun:mint);
+        label('25%', x, base - height - 29, 23);
+      } else {
+        circle(x, base, 3, ink);
+      }
+      if (k % 4 === 0 || k === 15) label(k, x, 315, 21);
+    }
+    c.beginPath();
+    c.moveTo(30, base);
+    c.lineTo(538, base);
+    c.lineWidth = 3;
+    c.strokeStyle = ink;
+    c.stroke();
+    label('0、4、8、12 的概率相同', 280, 367, 23);
+  }
+  c.restore();
+}
+
+function period(t) {
+  const ink = '#182321', mint = '#52DAB2', orange = '#FF895D';
+  const colors = [mint, orange, '#B5A2FF', '#FFD65A'];
+  const stage = Math.min(2, Math.floor(t)), time = t - stage;
+  const ease = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+  function label(s, x, y, size = 24) {
+    c.fillStyle = ink;
+    c.font = '700 ' + size + 'px "PingFang SC", "Noto Sans CJK SC", sans-serif';
+    c.fillText(s, x, y);
+  }
+  function stroke() {
+    c.strokeStyle = ink;
+    c.lineWidth = 3;
+    c.stroke();
+  }
+  function box(x, y, w, h, fill) {
+    c.beginPath();
+    c.roundRect(x - w / 2, y - h / 2, w, h, 10);
+    c.fillStyle = fill;
+    c.fill();
+    stroke();
+  }
+  c.save();
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.lineJoin = c.lineCap = 'round';
+  if (stage < 2) {
+    label('7ˣ mod 15', 280, 33, 30);
+    const values = [1, 7, 4, 13];
+    for (let i = 0; i < 16; i++) {
+      const col = i % 8, row = Math.floor(i / 8);
+      const x = 71 + col * 58 + (col >= 4 ? 14 : 0), y = 134 + row * 117;
+      if (col === 0) label('x', 23, y - 46, 21);
+      label(i, x, y - 46, 21);
+      const u = stage === 1 ? 1 : ease((time - i * 0.04) / 0.11);
+      c.save();
+      c.translate(x, y - 6 * (1 - u));
+      c.rotate((i % 2 ? 1 : -1) * 0.025);
+      box(0, 0, 49, 51, '#FFF9EA');
+      c.globalAlpha *= u;
+      box(0, 0, 49, 51, colors[i % 4]);
+      label(values[i % 4], 0, 0, 26);
+      c.restore();
+    }
+    if (stage === 0) {
+      c.globalAlpha *= ease((time - 0.64) / 0.16);
+      label('1 → 7 → 4 → 13 → 1 …', 280, 344, 27);
+    } else {
+      for (let i = 0; i < 4; i++) {
+        const x = 46 + (i % 2) * 246, y = 168 + Math.floor(i / 2) * 117;
+        const u = ease((time - 0.12 * i) / 0.2);
+        if (u === 0) continue;
+        c.beginPath();
+        c.moveTo(x, y);
+        c.lineTo(x, y + 9);
+        c.quadraticCurveTo(x + 112 * u, y + 12, x + 224 * u, y + 9);
+        c.lineTo(x + 224 * u, y);
+        stroke();
+      }
+      c.globalAlpha *= ease((time - 0.46) / 0.2);
+      box(280, 347, 151, 55, '#FFD65A');
+      label('r = 4', 280, 347, 30);
+    }
+  } else {
+    label('r = 4，7² = 49', 280, 35, 28);
+    c.save();
+    c.globalAlpha *= ease(time / 0.18);
+    for (const side of [-1, 1]) {
+      const x = 280 + side * 130;
+      c.beginPath();
+      c.moveTo(280, 62);
+      c.quadraticCurveTo(x, 62, x, 87);
+      c.moveTo(x - 7, 80);
+      c.lineTo(x, 88);
+      c.lineTo(x + 7, 80);
+      stroke();
+      box(x, 128, 213, 55, side === -1 ? mint : orange);
+      label(side === -1 ? '49 − 1 = 48' : '49 + 1 = 50', x, 128, 25);
+    }
+    c.restore();
+    c.save();
+    c.globalAlpha *= ease((time - 0.21) / 0.2);
+    label('分别与 15 求最大公因数', 280, 195, 23);
+    for (const side of [-1, 1]) {
+      const x = 280 + side * 130;
+      c.beginPath();
+      c.arc(x, 261, 35, 0, Math.PI * 2);
+      c.fillStyle = side === -1 ? mint : orange;
+      c.fill();
+      stroke();
+      label(side === -1 ? '3' : '5', x, 261, 34);
+    }
+    c.restore();
+    c.globalAlpha *= ease((time - 0.54) / 0.2);
+    box(280, 348, 236, 61, '#FFD65A');
+    label('15 = 3 × 5', 280, 348, 30);
+  }
+  c.restore();
+}
+
+function mask(t) {
+  const ink = '#182321', mint = '#52DAB2', orange = '#FF895D', purple = '#B5A2FF';
+  function ease(p) {
+    p = Math.min(1, Math.max(0, p));
+    return p * p * (3 - 2 * p);
+  }
+  function box(x, y, w, h, fill, stroke, dashed) {
+    c.beginPath();
+    c.roundRect(x, y, w, h, Math.min(12, w / 5));
+    c.fillStyle = fill;
+    c.fill();
+    c.lineWidth = 3;
+    c.strokeStyle = stroke;
+    c.setLineDash(dashed ? [9, 7] : []);
+    c.stroke();
+    c.setLineDash([]);
+  }
+  function point(x, y, fill, radius) {
+    c.beginPath();
+    c.arc(x, y, radius, 0, Math.PI * 2);
+    c.fillStyle = fill;
+    c.fill();
+    c.strokeStyle = ink;
+    c.lineWidth = 1.7;
+    c.stroke();
+  }
+  function cross(x, y, radius) {
+    c.beginPath();
+    c.moveTo(x - radius, y - radius);
+    c.lineTo(x + radius, y + radius);
+    c.moveTo(x - radius, y + radius);
+    c.lineTo(x + radius, y - radius);
+    c.strokeStyle = '#BC4821';
+    c.lineWidth = 4.5;
+    c.stroke();
+    c.strokeStyle = orange;
+    c.lineWidth = 2.5;
+    c.stroke();
+  }
+  c.save();
+  c.lineCap = 'round';
+  c.font = '600 22px "PingFang SC", "Noto Sans CJK SC", sans-serif';
+  c.textAlign = 'left';
+  c.textBaseline = 'middle';
+  box(96, 18, 33, 24, purple + '66', ink, true);
+  box(294, 18, 33, 24, mint + '77', ink, false);
+  c.fillStyle = ink;
+  c.fillText('候选范围', 141, 31);
+  c.fillText('公共安全框', 339, 31);
+
+  // Only the candidate distribution moves. The acceptance region stays fixed.
+  const shift = ease((t - 2.03) / 0.74);
+  const x0 = 87 + 42 * ease((t - 0.08) / 0.76) - 84 * shift;
+  const y0 = 68;
+  box(x0, y0, 386, 248, purple + '38', ink, true);
+  box(156, 113, 248, 158, mint + '62', ink, false);
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 13; col++) {
+      const index = 13 * row + col;
+      const x = x0 + (col + 0.5) * 386 / 13 + 6 * Math.sin(index * 14.71);
+      const y = y0 + (row + 0.5) * 31 + 5 * Math.cos(index * 3.76);
+      const inside = x >= 156 && x <= 404 && y >= 113 && y <= 271;
+      const checked = ease((t - 1 - 0.075 * row) * 5);
+      if (!checked) {
+        point(x, y, purple, 4.8);
+      } else if (inside) {
+        point(x, y, mint, 4.8 + 1.5 * checked);
+      } else {
+        cross(x, y, 3 + 2 * checked);
+      }
+    }
+  }
+  c.fillStyle = ink;
+  c.fillText(shift < 0.5 ? '秘密 A' : '秘密 B', 70, 358);
+  if (t < 1) {
+    point(232, 358, purple, 7);
+    c.fillStyle = ink;
+    c.fillText('候选点', 251, 358);
+  } else {
+    point(232, 358, mint, 7);
+    cross(390, 358, 7);
+    c.fillStyle = ink;
+    c.fillText('保留', 251, 358);
+    c.fillText('拒绝', 409, 358);
+  }
+  c.restore();
+}
+
+function nearest(t) {
+  const ink = '#182321', mint = '#52DAB2', orange = '#FF895D', gold = '#FFD65A';
+  const x = 234, y = 200, limit = 94;
+  function ease(p) {
+    p = Math.min(1, Math.max(0, p));
+    return p * p * (3 - 2 * p);
+  }
+  function disc(cx, cy, radius, fill, width) {
+    c.beginPath();
+    c.arc(cx, cy, radius, 0, Math.PI * 2);
+    c.fillStyle = fill;
+    c.fill();
+    c.lineWidth = width;
+    c.strokeStyle = ink;
+    c.stroke();
+  }
+  function star(cx, cy, r) {
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const angle = i * Math.PI / 5 - Math.PI / 2;
+      const radius = i % 2 ? r * 0.49 : r;
+      c.lineTo(cx + radius * Math.cos(angle), cy + radius * Math.sin(angle));
+    }
+    c.closePath();
+    c.fillStyle = gold;
+    c.fill();
+    c.strokeStyle = ink;
+    c.lineWidth = 2.6;
+    c.stroke();
+  }
+  function difference(px, py, p, color) {
+    if (p <= 0) return;
+    const angle = Math.atan2(py - y, px - x);
+    const dx = Math.cos(angle), dy = Math.sin(angle);
+    const length = Math.hypot(px - x, py - y);
+    const end = Math.max(0, (length - 9) * p);
+    c.save();
+    c.translate(x, y);
+    c.rotate(angle);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(end, 0);
+    c.lineJoin = 'round';
+    c.strokeStyle = ink;
+    c.lineWidth = 9;
+    c.stroke();
+    c.strokeStyle = color;
+    c.lineWidth = 5;
+    c.stroke();
+    if (end > 20) {
+      c.beginPath();
+      c.moveTo(end - 13, -8);
+      c.lineTo(end + 1, 0);
+      c.lineTo(end - 13, 8);
+      c.closePath();
+      c.fillStyle = color;
+      c.fill();
+      c.strokeStyle = ink;
+      c.lineWidth = 2.5;
+      c.stroke();
+    }
+    c.restore();
+    const radius = 8 * ease((p - 0.75) * 4);
+    if (radius > 0) disc(x + length * dx, y + length * dy, radius, color, 2.5);
+  }
+  c.save();
+  c.lineJoin = c.lineCap = 'round';
+  c.font = '600 22px "PingFang SC", "Noto Sans CJK SC", sans-serif';
+  c.textBaseline = 'middle';
+  c.textAlign = 'left';
+  star(81, 30, 14);
+  disc(355, 30, 6, '#B5A2FF', 2);
+  c.fillStyle = ink;
+  c.fillText('消息哈希目标点', 105, 31);
+  c.fillText('格点', 372, 31);
+  const size = limit * ease((t - 0.28) * 1.8);
+  c.beginPath();
+  c.arc(x, y, size, 0, Math.PI * 2);
+  c.fillStyle = gold + '34';
+  c.fill();
+  c.strokeStyle = '#A36C09';
+  c.lineWidth = 3;
+  c.setLineDash([9, 7]);
+  c.stroke();
+  c.setLineDash([]);
+  for (let i = 0; i < 9; i++) {
+    for (let j = 0; j < 6; j++) {
+      disc(52 + i * 58, 74 + j * 53, 4.5, '#B5A2FF', 1.7);
+    }
+  }
+  const long = ease((t - 1) * 1.55);
+  const short = ease((t - 2.22) * 1.7);
+  c.save();
+  c.globalAlpha = 1 - ease((t - 2) * 4.5);
+  difference(458, 127, long, orange);
+  c.restore();
+  difference(284, 233, short, mint);
+  star(x, y, 17 + 4 * Math.sin(Math.PI * ease(t * 2)));
+  c.textAlign = 'center';
+  c.fillStyle = ink;
+  const status = t < 1 ? '虚线圈表示长度上限' : t < 2.2 ? '圈外的格点 · 差值太长' : '在附近采样 · 差值够短';
+  c.fillText(status, 280, 373);
+  c.restore();
+}
+
+function tree(t) {
+  const ink = '#182321', mint = '#52DAB2', orange = '#FF895D', gold = '#FFD65A';
+  function ease(p) {
+    p = Math.min(1, Math.max(0, p));
+    return p * p * (3 - 2 * p);
+  }
+  function node(level, index) {
+    return [24 + (index + 0.5) * 64 * Math.pow(2, level), 316 - 90 * level];
+  }
+  function stroke(from, to, width, color, progress = 1) {
+    if (progress <= 0) return;
+    c.beginPath();
+    c.moveTo(...from);
+    c.lineTo(from[0] + (to[0] - from[0]) * progress, from[1] + (to[1] - from[1]) * progress);
+    c.lineWidth = width;
+    c.strokeStyle = color;
+    c.stroke();
+  }
+  function dot(cx, cy, r, fill, w = 3) {
+    c.beginPath();
+    c.arc(cx, cy, r, 0, Math.PI * 2);
+    c.fillStyle = fill;
+    c.fill();
+    c.strokeStyle = ink;
+    c.lineWidth = w;
+    c.stroke();
+  }
+  c.save();
+  c.lineCap = c.lineJoin = 'round';
+  c.font = '600 22px "PingFang SC", "Noto Sans CJK SC", sans-serif';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  const selected = 5;
+  for (let level = 0; level < 3; level++) {
+    const progress = ease((t - 2 - level * 0.28) / 0.26);
+    for (let i = 0; i < 8 >> level; i++) {
+      const child = node(level, i), parent = node(level + 1, i >> 1);
+      stroke(child, parent, 3, ink + '60');
+      if ((i >> 1) === (selected >> (level + 1))) {
+        stroke(child, parent, 9, ink, progress);
+        stroke(child, parent, 5, mint, progress);
+      }
+    }
+  }
+  for (let level = 0; level <= 3; level++) {
+    for (let i = 0; i < 8 >> level; i++) {
+      const [x, y] = node(level, i);
+      const onRoute = i === (selected >> level);
+      const sibling = level < 3 && i === ((selected >> level) ^ 1);
+      const supplied = sibling ? ease((t - 1 - level * 0.28) / 0.22) : 0;
+      const computed = onRoute && level > 0 ? ease((t - 2 - level * 0.28 + 0.08) / 0.11) : 0;
+      const active = level === 0 && onRoute ? ease(t * 2.3) : 0;
+      const baseRadius = level === 0 ? 18 : level === 3 ? 22 : 15;
+      const radius = baseRadius + 4 * Math.max(supplied, computed, active);
+      const fill = active ? gold : supplied ? orange : computed ? mint : '#FFF9EA';
+      dot(x, y, radius, fill);
+      if (level === 0) {
+        c.fillStyle = ink;
+        c.fillText(String(i), x, y + 1);
+      }
+    }
+  }
+  c.fillStyle = ink;
+  c.fillText('根哈希', 372, 46);
+  if (t > 2.83) {
+    stroke([268, 46], [277, 55], 5, ink, ease((t - 2.83) / 0.06));
+    stroke([277, 55], [293, 36], 5, ink, ease((t - 2.89) / 0.1));
+  }
+  const legend = [[48, gold, '选中叶子'], [219, orange, '兄弟节点'], [390, mint, '重算路径']];
+  c.textAlign = 'left';
+  for (let i = 0; i < legend.length; i++) {
+    const [x, fill, text] = legend[i];
+    c.globalAlpha = t >= i ? 1 : 0.48;
+    dot(x, 374, 9, fill, 2);
+    c.fillStyle = ink;
+    c.fillText(text, x + 17, 375);
+  }
+  c.restore();
+}
+
+function sizes(t) {
+  const ink = '#182321', cream = '#FFF9EA', mint = '#52DAB2';
+  const orange = '#FF895D', purple = '#B5A2FF', yellow = '#FFD65A';
+  const stage = Math.min(2, Math.floor(Math.max(0, t)));
+  const elapsed = t - stage;
+  const rows = [
+    [['Ed25519', 64, orange], ['ML-DSA-44', 2420, mint]],
+    [['ML-DSA-65', 3309, mint], ['SLH-DSA-192s', 16224, purple]],
+    [['ML-DSA-65', 1952, mint], ['SLH-DSA-192s', 48, purple]]
+  ][stage];
+  const [larger, smaller] = rows[0][1] > rows[1][1] ? rows : [rows[1], rows[0]];
+  const ratio = (larger[1] / smaller[1]).toFixed(stage === 1 ? 1 : 0);
+  function ease(x) {
+    const u = Math.max(0, Math.min(1, x));
+    return u * u * (3 - 2 * u);
+  }
+  function label(text, x, y, size, align = 'left') {
+    c.fillStyle = ink;
+    c.font = '700 ' + size + 'px "PingFang SC", "Noto Sans CJK SC", sans-serif';
+    c.textAlign = align;
+    c.fillText(text, x, y);
+  }
+  function paint(fill) {
+    c.fillStyle = fill;
+    c.fill();
+    c.strokeStyle = ink;
+    c.lineWidth = 3;
+    c.stroke();
+  }
+  function symbol() {
+    c.save();
+    c.translate(52, 44 - 5 * Math.sin(Math.PI * ease(elapsed / 0.55)));
+    c.rotate(-0.12);
+    if (stage === 2) {
+      c.beginPath();
+      c.moveTo(0, -5);
+      c.lineTo(24, -5);
+      c.lineTo(24, 10);
+      c.lineTo(17, 10);
+      c.lineTo(17, 5);
+      c.lineTo(11, 5);
+      c.lineTo(11, 10);
+      c.lineTo(5, 10);
+      c.lineTo(5, 5);
+      c.lineTo(0, 5);
+      c.arc(-12, 0, 13, 0.395, 2 * Math.PI - 0.395);
+      c.closePath();
+      paint(yellow);
+      c.beginPath();
+      c.arc(-13, 0, 4, 0, 2 * Math.PI);
+      paint(cream);
+    } else {
+      c.beginPath();
+      c.roundRect(-21, -17, 42, 34, 4);
+      paint(yellow);
+      c.beginPath();
+      c.rect(-5, -17, 10, 13);
+      paint(cream);
+      c.beginPath();
+      c.moveTo(6, 9);
+      c.lineTo(14, 9);
+      c.stroke();
+    }
+    c.restore();
+  }
+  c.save();
+  c.lineJoin = c.lineCap = 'round';
+  c.textBaseline = 'middle';
+  symbol();
+  label(stage === 2 ? '公钥大小' : '签名大小', 91, 42, 30);
+  label(stage === 0 ? '仅比较字节数' : 'NIST 第 3 类', 531, 44, 22, 'right');
+
+  // Both bars grow on the same scale, including when seeking within a stage.
+  const scale = 500 * (0.28 + 0.72 * ease(elapsed / 0.52)) / larger[1];
+  rows.forEach(([name, bytes, color], index) => {
+    const y = 109 + index * 107;
+    label(name, 30, y, 25);
+    label(bytes.toLocaleString('en-US') + ' B', 530, y, 27, 'right');
+    c.fillStyle = ink + '14';
+    c.fillRect(30, y + 23, 500, 37);
+    const width = bytes * scale;
+    c.fillStyle = color;
+    c.fillRect(30, y + 23, width, 37);
+    // Keep the outline inside the data extent, including for the 48-byte key.
+    c.strokeStyle = ink;
+    c.lineWidth = Math.min(2.5, width / 5);
+    c.strokeRect(30 + c.lineWidth / 2, y + 23 + c.lineWidth / 2,
+      width - c.lineWidth, 37 - c.lineWidth);
+  });
+
+  c.strokeStyle = ink + '5C';
+  c.lineWidth = 2;
+  c.setLineDash([5, 8]);
+  c.beginPath();
+  c.moveTo(30, 306);
+  c.lineTo(530, 306);
+  c.stroke();
+  c.setLineDash([]);
+  label(larger[0] + ' / ' + smaller[0], 30, 351, 22);
+  c.translate(451, 351);
+  c.rotate(-0.04);
+  const pop = 1 + 0.08 * Math.sin(Math.PI * ease((elapsed - 0.47) / 0.26));
+  c.scale(pop, pop);
+  c.beginPath();
+  c.roundRect(-78, -26, 156, 52, 13);
+  paint(yellow);
+  label('约 ' + ratio + ' 倍', 0, -1, 28, 'center');
+  c.restore();
+}
+
+const measurementStory = {
+    name:"两位测量实验", group:"量子挑战", tag:"量子计算机 · 测量小实验", draw:quantumComputer,
+    title:"两位都能读，<br><span>为何只存了一条？</span>",
+    copy:["<b>量子比特</b>是量子计算机处理信息的基本单位。比如，用一个原子的两种状态代表 0 和 1，还能用激光把它调到两者的<b>叠加态</b>。","<b>每一位的读数都能存。</b>把 A、B 想成表格的两列。一次测量填一行，读到 01 就记下 A 为 0、B 为 1。另三种只是可能的填法。"],
+    steps:["准备两位","测量并存下","看记录"],
+    cues:["这里独立准备两个量子比特，每个读到 0 或 1 的机会各一半。四种组合各占 25%。","举个例子，A 读到 0，B 读到 1。两位一起写进普通电脑，得到一条记录 01。","测量后，状态就定在刚才的结果上。原样再读会得到相同的值，重新准备再测才可能变。"],
+    detail:"为什么不能把四种可能都读出来？",
+    notes:["<b>一次测量能交出一条记录。</b>量子计算机用一串操作改变叠加态，再把测量结果交给普通电脑。你可以提前写下 00、01、10、11 这四种组合，但光有这个清单，算不出每种结果的概率，也看不出它们会怎样互相干涉。","<b>测量会改变状态。</b>在这里，第一次测到 01 后，这两个量子比特就处在与 01 对应的状态。假设没有干扰，也没做其他操作，立刻用同样的方法再读会得到 01。要重新抽样，需要从头准备并运行。","<b>多跑几次能知道什么？</b>每次重新准备相同的状态，记录读数，次数多了就能估计各种结果的概率。即使两个状态的读数都是各占一半，它们的相对相位也可能不同。单光子实验里的小箭头就能帮我们看出这种差别。","<b>能不能先备份？</b>量子存储器可以暂时保存量子态，供后续计算。量子力学也有一条限制，叫不可克隆定理。没有一种通用的方法能把任意未知量子态原封不动地复制许多份。已经读出的 0 和 1 则可以随意复制。"]
+  };
+const slides = [
+  {
+    name:"转账单上的零", group:"开场", tag:"后量子密码动画课", draw:receipt,
+    title:"量子计算机来了，<br><span>签名还安全吗？</span>",
+    copy:["小夏签了一笔给阿橘的 <b>100 元</b>转账。要是有人偷偷加个零，原来的签名还能蒙混过关吗？"]
+  },
+  {
+    name:"谁能看，谁签的", group:"签名入门", tag:"从这笔转账说起", draw:letter,
+    title:"一封信，怎么做到<br><span>保密又保真？</span>",
+    copy:["<b>加密</b>像把信锁起来，让路人看不懂。<b>数字签名</b>像一枚会记住内容的印章，连改一个零都能发现。","小夏用自己的<b>私钥</b>签名。阿橘拿到可信的<b>公钥</b>，就能核对这份签名和这封信是否配得上。"],
+    steps:["锁信","签名","验签"],
+    cues:["用密钥把内容打乱，拿对钥匙才能读。","签名和这次的收款人、金额等内容绑定在一起。","原文验签通过。多写一个零，原来的签名就对不上了。"],
+    detail:"手机更新也要验签吗？",
+    notes:["<b>当然。</b>手机会检查更新包的签名，确认它能用受信任的开发者公钥验过。哪怕人人都能下载这个包，验签仍然有用。","要先知道公钥属于谁。网站常用证书来建立这种信任，设备也可以预装可信公钥。验签能确认对应密钥签过这些内容。至于是不是本人愿意签、设备有没有失窃，还需要别的保障。","两件事可以搭配使用。密码学里还有<b>密钥建立</b>这一步，让通信双方得到同一份秘密。稍后我们会让小夏和阿橘现场试试。"]
+  },
+  {
+    name:"传统签名靠什么", group:"签名入门", tag:"RSA、ECDSA 和 Ed25519", draw:oldKeys,
+    title:"正着算很快，<br><span>倒着猜有多难？</span>",
+    copy:["把两个数相乘，小夏按一下计算器就行。只给你乘积，能找出原来的两个质数吗？<b>RSA</b> 利用了这类难题。","<b>椭圆曲线签名</b>像在一张特殊的地图上跳格子。计算终点很快，光看起点和终点，却很难倒推出跳了多少步。"],
+    steps:["拆数字","合并点","数步子"],
+    cues:["3233 可以慢慢试出 53 和 61。真正的 RSA 用大得多的数。","把两个点合成一个新点。连线再翻转，能直观看懂这次“加法”。","公开起点 G 和终点 Q，把步数藏起来。图里只走 7 步，真实数字大得多。"],
+    detail:"三种常见签名，各自藏了什么？",
+    notes:["<b>RSA</b> 的公钥包含乘积 n 和公开指数 e。知道质因数 p、q，就能连同 e 算出秘密指数 d。动画用试除法演示，实际还有数域筛等更快的算法。RSA-2048 的模数有 617 位十进制数。","<b>ECDSA</b> 中，秘密数 k 和起点 G 决定公钥 Q = kG。计算机可以用倍点和加法快速跳到终点。每次签名还要用一个独立的临时秘密值，能按 RFC 6979 确定性地产生。给不同消息重复使用同一个临时值，会危及私钥。","<b>Ed25519</b> 从 32 字节私钥种子派生秘密标量，并确定性地生成签名。图中连线是实数上的一类曲线示意，真实算法在有限域中运算，Ed25519 还使用不同的曲线形式。"]
+  },
+  {
+    name:"量子比特 · 同一个 H 门按两次", group:"量子挑战", tag:"量子计算机入门 · 一个量子比特", draw:qubit, duration:5600,
+    title:"同一个按钮，<br><span>按两次会怎样？</span>",
+    copy:["量子计算机用<b>量子比特</b>处理信息。比如，用一个原子的两种能量状态表示 0 和 1。","<b>H 门</b>就像一个能改变状态的按钮。从 0 开始，按一次就进入<b>叠加态</b>。这时测量，读到 0 或 1 的机会各占一半。"],
+    takeaway:["从 0 开始连按两次 <b>H 门</b>。中途不测，一定回到 0。中途测一次，最后 0 和 1 各占一半。","量子计算机能用<b>干涉</b>让振幅相加或抵消。下一幕，能用它从四把钥匙里选出唯一能开锁的那把吗？"],
+    steps:["准备 0","按一次","再按一次","中途测量"],
+    cues:["先让原子处在低能级，记作 0。现在测量，一定读到 0。","箭头代表振幅。两支箭头一样长，机会就一样大。先不测，让它们一起参与下一步。","通向 0 的箭头相加，通向 1 的箭头抵消。这叫量子干涉。最后一定读到 0。","从 0 重新开始。这次在两个 H 门之间测一次，看看最后的结果会怎样。"],
+    detail:"了解更多 · 为什么中途测量会改变结果？",
+    notes:["<b>量子比特在哪里？</b>可以用一个原子的两个能级来表示 0 和 1，用精心控制的激光脉冲改变它的状态。超导电路也能做量子比特。它们都是物理量子比特。","<b>按钮做了什么？</b>H 门的全名是阿达马门（Hadamard gate）。它把 0 变成两支同向、等长的箭头，把 1 变成两支反向、等长的箭头。箭头画的是概率振幅，长度的平方才是测到该结果的概率。","<b>连按两次，为什么会回到 0？</b>第一次按下后，0 和 1 都参与第二次运算。通向 0 的两份贡献都是 +½，相加得到 1。通向 1 的两份贡献分别是 +½ 和 −½，刚好抵消。这个例子中的两支箭头只需朝上或朝下。","<b>中途测一次会怎样？</b>这里按 0 和 1 来测量。测到哪个值，量子比特就留在那个状态。即使把读数丢掉，原来的两份贡献也无法再一起干涉。无论中途得到 0 还是 1，再按 H 门，最后的两种结果都各占一半。","<b>为什么 100 次不一定各有 50 次？</b>演示假定器件理想。每次都从 0 重新准备，再执行所选步骤。百分比是理论概率，次数是随机模拟。一次只能读出一个值，可以把它存到普通电脑里。","<b>多个量子比特能做什么？</b>它们可以形成纠缠态。这时，即使知道每一位单独测量的概率，也不足以描述整体。实际硬件会出错，量子纠错可以用多个物理量子比特共同保护一个逻辑量子比特。","<b>下一幕，试试四把钥匙。</b>如果让错误答案的振幅相互抵消，能不能更快地选出正确的钥匙？"]
+  },
+  {
+    name:"Grover 搜索 · 四把钥匙", group:"量子挑战", tag:"量子计算机 · Grover 搜索", draw:groverIntro, duration:6800,
+    title:"四把钥匙，<br><span>只查一次就能选对？</span>",
+    copy:["想象一束白光，里面有红、橙、黄、绿、蓝等颜色。穿过一块特殊的光学材料后，只有<b>红光</b>的波峰和波谷对调了。这叫<b>相位翻转</b>。","逐把试可能要好几次。量子计算机把四个编号叠加，<b>只查一次</b>就翻转匹配的箭头。再“照镜子”，用<b>量子干涉</b>选出答案。"],
+    steps:["白光穿过","做标记","照镜子"],
+    cues:["把白光里的颜色分开画。对照虚线，只有红光的波峰和波谷换了位置。","就像刚才的红光，只有匹配的箭头翻转。四支箭头一样长，每把钥匙仍有 25% 的机会。","四支箭头绕平均线翻转。三支抵消为零，剩下的一支指向唯一能开锁的钥匙。"],
+    detail:"为什么一次就够了？",
+    notes:["<b>锁只管验证。</b>两个量子比特可以表示四个编号，00、01、10、11 分别对应 A、B、C、D。让它们处于均匀叠加态，再让整个状态通过一次检验电路。电路按开锁条件翻转匹配项的相位，全程不需要逐个读出结果。白光只是帮助想象相位变化的比喻。","<b>把平均线当镜子。</b>我们把初始箭头的长度画成 1。标记后三支朝上、一支朝下，平均高度是 0.5。三支箭头尖在镜面上方 0.5 格，翻过去正好落到 0。剩下那支在镜面下方 1.5 格，翻过去就到了 +2。","<b>这一步叫量子干涉。</b>箭头代表概率振幅，测到每把钥匙的机会取决于箭头长度的平方。三支长度变成 0，所有机会都集中在剩下那把钥匙上。量子电路可以直接完成这种变换，无须先读出各个箭头。","<b>快在哪里？</b>在理想的四选一里，Grover 搜索只调用一次检验电路就能确定答案。换成 16 把钥匙，且仍只有一把能开锁，第一轮的命中率约为 47%，第三轮约为 96%。候选越多，通常需要的轮数也越多。","这里比较的是查询次数。一次查询本身可能用到许多量子门，实际用时还取决于验证规则和硬件。"]
+  },
+  {
+    name:"找出隐藏的节奏", group:"量子挑战", tag:"Shor 算法 · 找节奏", draw:period,
+    title:"要拆开 15，<br><span>先听一段节拍。</span>",
+    copy:["从 1 开始，每次乘 7，再除以 15，只留下余数。念一遍<b>“一、七、四、十三”</b>。每隔 4 拍就重来一次。","Shor 算法把分解大数变成找<b>周期</b>。足够强的量子计算机能借此拆开 RSA 公钥里的大数，类似方法也能破解椭圆曲线的秘密步数。"],
+    steps:["念余数","找重复","拆开 15"],
+    cues:["余数排成队，越往后越耳熟。","每 4 个数就回到开头。4 就是这里的周期。","有了周期，普通电脑就能收尾，找出 15 的两个因数 3 和 5。"],
+    detail:"知道 4 以后，怎么得到 3 和 5？",
+    notes:["把周期 4 除以 2，得到 2。再算 7² = 49。48 和 15 的最大公因数是 3，50 和 15 的最大公因数是 5。把结果相乘，就能检查 3 × 5 = 15。","这是一个恰好成功的小例子。有时要重新选择底数或重新测量。量子部分帮忙找到周期的线索，经典部分负责还原和验证。","椭圆曲线的离散对数也有可利用的数学结构，能用 Shor 算法的相应版本处理。它的具体计算与这里演示的整数分解有区别。"]
+  },
+  {
+    name:"量子干涉的小实验", group:"量子挑战", tag:"干涉 · 把箭头接起来", draw:interference,
+    title:"如果只能听一拍，<br><span>怎么听出节奏？</span>",
+    copy:["刚才的余数 7 在第 1、5、9、13 格出现。想象这四格各坐着一个划船的人。听到同一声口令，四个人可能一起向前，也可能用力相反。","量子计算里也有这样的<b>干涉</b>。把箭头首尾接起来，起点离终点越远，对应结果就越容易被测到。"],
+    steps:["一起划","互相抵消","看概率"],
+    cues:["试一试第 4 号节拍。四支箭头都朝一个方向，合力很大。","换第 2 号节拍。箭头正好抵消，最终回到原点。","这个例子有四种可能结果，每种占 25%。测一次，只拿到其中一个。"],
+    detail:"抽到哪个数字，才知道周期是 4？",
+    notes:["<b>量子比特</b>能处于叠加态。每一种可能对应一个叫作“振幅”的量，可以画成带方向的箭头。合成箭头长度的平方决定概率。算法要精心安排箭头的方向。","上一幕的例子，余数 7 出现在第 1、5、9、13 个位置（从 0 开始）。看 16 个位置时，量子傅里叶变换让 0、4、8、12 这四个结果各有 25% 的概率。测到 4，把 4/16 约成 1/4，分母给出候选周期 4，还要验证。测到 0 没有帮助，测到 8 只得到部分线索。","这组数刚好整齐。一般情况下，结果可能分布在几个峰的附近。直接模拟一般的 n 量子比特纯态需要记录 2ⁿ 个振幅，特殊结构有时能大幅简化模拟。"]
+  },
+  {
+    name:"Grover 和 Shor 对现有密码的影响", group:"量子挑战", tag:"Grover 与 Shor · 对现有密码算法的影响",
+    title:"加长钥匙，<span>还是换一把锁？</span>",
+    comparison:[
+      ["AES-128","Grover","密钥搜索","安全余量缩小","128","可改用 <span>AES-256</span>"],
+      ["AES-256","Grover","密钥搜索","安全余量仍大","256","可继续使用"],
+      ["SHA-256","Grover","原像搜索","安全余量仍大","256","可继续使用"],
+      ["RSA","Shor","大数分解","私钥可能失守","可解密或伪造签名","按用途换用<span>后量子算法</span>"],
+      ["ECDSA","Shor","离散对数","私钥可能失守","可伪造签名","换用<span>后量子签名</span><span class='example'>，如 ML-DSA</span>"],
+      ["Ed25519","Shor","离散对数","私钥可能失守","可伪造签名","换用<span>后量子签名</span><span class='example'>，如 ML-DSA</span>"]
+    ],
+    detail:"原像搜索是什么意思？如何选择替代算法？",
+    notes:["<b>AES-128 和 AES-256 用同一把密钥加密和解密。</b>假设密钥完全随机，能验证每次猜测，且只有一把密钥匹配。Grover 让搜索的查询次数降到候选数量的平方根量级。对 AES-128 和 AES-256，理想查询量级分别是 2⁶⁴ 和 2¹²⁸。一次量子查询需要很多操作，纠错也有成本。仅凭这些数字，不能断言 AES-128 已经失守。要留更大余量，可以选 AES-256。","<b>SHA-256 给数据算一枚数字指纹。</b>给定一个指纹，要找出一份能产生它的输入，这叫找原像。理想模型下，Grover 依然需要约 2¹²⁸ 次查询。找任意两份指纹相同的不同输入叫找碰撞，那是另一个问题，不能套用这个数字。","<b>RSA、ECDH、ECDSA 和 Ed25519 依赖特定数学难题。</b>RSA 靠两个大质数相乘容易、把乘积拆开难来保护私钥。椭圆曲线算法里的离散对数问题，就像知道起点和终点，却很难倒推出走了多少步。足够强的量子计算机能用 Shor 算法解开这些难题。只把 RSA 密钥加长，仍然绕不开这一风险。","<b>按用途迁移。</b>传递或协商密钥时，可用 ML-KEM 建立共享秘密。签名时，可选 ML-DSA 或 SLH-DSA。即使文件用 AES-256 加密，如果传递密钥的环节有漏洞，文件仍可能泄密。"],
+  },
+  {
+    name:"为什么现在就要准备", group:"量子挑战", tag:"今天与未来 · 两种风险", draw:timeline,
+    title:"威胁还在将来，<br><span>为什么要先换锁？</span>",
+    copy:["假设小夏的病历要保密 30 年。有人今天保存了加密流量，将来一旦能破解当年的密钥交换，病历就可能曝光。","签名面临另一种风险。假如 15 年后的汽车还信任旧公钥，有人将来就可能伪造一份看似正规的更新包。"],
+    steps:["存密文","造假签名","提前换"],
+    cues:["这叫“先存后解”。旧通信即使今天读不懂，也可能值得长期保存。","未来的新假签名，可能骗过仍在使用旧规则的设备。","从清点旧密钥、升级设备到更换证书，整个过程需要时间。"],
+    detail:"还差多少个量子比特？AES 也要换吗？",
+    notes:["<b>物理量子比特</b>像会出错的队员。借助纠错，许多队员一起保护一份更可靠的信息，形成<b>逻辑量子比特</b>。需要多少队员，取决于错误率、纠错方案和要算多久。","2017 年的一项电路估算中，经典安全强度相近的 P-256 和 RSA-3072 分别需要约 2,330 和 6,146 个逻辑量子比特。另一个 2025 年的估算在特定假设下用不足 100 万个含噪物理量子比特、一周以内分解 RSA-2048。这些数字采用了不同模型，无法据此给出破解日期。","<b>AES</b> 负责用共享密钥加密数据。Grover 算法能把理想穷举的查询次数降到平方根量级，现实成本还受纠错和并行限制。SHA-256 等哈希函数也要区分找原像和找碰撞。它们与 Shor 算法对 RSA、椭圆曲线的影响不同。"]
+  },
+  {
+    name:"什么是后量子密码", group:"新一代密码", tag:"后量子密码 · 先记住两件事", draw:routes,
+    title:"要防量子计算机，<br><span>手机也得换吗？</span>",
+    copy:["<b>后量子密码</b>可以在今天的普通电脑和手机上运行。它把安全性寄托在另一批难题上，目前还没发现量子计算机能快速解开它们。","两个人要悄悄商定一个秘密，用密钥封装。要让别人确认转账单是谁签的，用数字签名。"],
+    steps:["商定秘密","用格签字","用哈希签字"],
+    cues:["ML-KEM 让通信双方得到同一份秘密。","ML-DSA 和 FN-DSA 都用到格。把格想成一座有许多路口的城市。","SLH-DSA 反复计算数据的短指纹。这种运算叫哈希。"],
+    detail:"原来的签名都会受影响吗？",
+    notes:["Shor 算法能处理整数分解和离散对数。若有足够大且可靠的量子计算机，RSA、ECDSA 和 Ed25519 都面临伪造风险。现实里已经有量子计算机，能够在实用时间内完成这些大规模计算的机器仍是另一道工程难题。","换用新算法需要通信双方和相关系统都支持它。有些老设备内存有限，或已把旧规则写死，可能需要更新设备。手机能算得动，只是第一步。"]
+  },
+  {
+    name:"给答案加一点噪声", group:"新一代密码", tag:"格密码 · 带误差的账单", draw:noise,
+    title:"苹果和梨多少钱？<br><span>账单有点不准。</span>",
+    copy:["3 个苹果加 5 个梨，共 21 元。2 个苹果加 1 个梨，共 7 元。可以算出苹果 2 元，梨 3 元。","要是每张账单都故意偏了一点呢？把这个游戏放大到很多未知数，还让读数像钟表一样绕回去，就得到一类很难的<b>带噪声问题</b>。"],
+    steps:["看账单","添误差","绕一圈"],
+    cues:["两张准确账单，能核对出同一组单价。","只给有误差的读数，直接解方程就可能算错价格。","钟面上，11 再走 3 格就到 2。真实密码用更大的数和更多维度。"],
+    detail:"这和经常听见的“格”有什么关系？",
+    notes:["想象一座路口整齐排列的城市。从原点出发，沿几条固定方向走整数步，所有能到达的点组成一张<b>格</b>。二维地图看得清，换成几百个维度，寻找合适的近点就困难得多。","账单演示了 LWE（带误差学习）的直觉。真实算法把很多秘密数藏在带小误差的模运算中。ML-KEM 和 ML-DSA 还利用了多项式组成的结构，称为 Module-LWE。小账单本身很容易猜出答案。","格有重复结构。目前尚未发现能像 Shor 算法处理整数分解那样，高效解决这些密码参数下相关难题的量子算法。“后量子”表示针对已知量子威胁设计，在普通设备上就能运行。"]
+  },
+  {
+    name:"两个人配出同一把钥匙", group:"新一代密码", tag:"ML-KEM · 密钥封装", draw:kem,
+    title:"隔着一条街，<br><span>怎么配出同一把钥匙？</span>",
+    copy:["阿橘公开一种特别的“装盒规则”。小夏用它做出一个<b>密封盒</b>，自己同时得到一份秘密。路人只能看见盒子。","阿橘用私钥打开盒子，也能得到同一份秘密。两人用它派生出临时钥匙，再用 <b>AES</b> 等算法给长消息加密。"],
+    steps:["发公钥","做盒子","配对成功"],
+    cues:["阿橘留下私钥，把经过身份核验的公钥交给小夏。","小夏在本地得到共享秘密，只把封装密文寄过去。","阿橘解封装。双方各有同一份秘密，可以开始加密聊天。"],
+    detail:"为什么还要验证对方身份？",
+    notes:["如果有人把阿橘的公钥换成自己的，小夏就可能和冒名顶替的人建立秘密。因此安全协议还需要证书、签名或其他身份验证机制。","ML-KEM 的前身叫 Kyber，标准是 FIPS 203。封装算法同时输出一份共享秘密和一段密文。解封装用对应的私钥，从合法密文恢复同一份秘密。协议再通过密钥派生和认证加密保护数据。"]
+  },
+  {
+    name:"让签名藏住秘密", group:"三种签名", tag:"ML-DSA · 戴面具签名", draw:mask,
+    title:"签得越多，<br><span>会露出秘密吗？</span>",
+    copy:["想象小夏每次签名都投一支飞镖。私钥让落点往某个方向偏。把成千上万次落点叠起来，别人就可能看出偏向。","小夏给自己画了个固定的框。落在框外就重来，只公开通过检查的结果。这叫<b>拒绝采样</b>。"],
+    steps:["看偏移","框外重来","换个秘密"],
+    cues:["虚线框表示可能的落点。换一把私钥，整片范围会移动。","绿点留下，橙叉作废。外人只能看到被放行的结果。","另一把私钥让虚线框移动，公开使用的绿色框依然相同。"],
+    detail:"阿橘怎么知道小夏真的有私钥？",
+    notes:["ML-DSA 的前身叫 Dilithium，见 FIPS 204。公钥里有一组带误差关系的压缩信息。签名者用一次性的随机掩码 y 先做出承诺，再把承诺的高位和消息等信息一起哈希，得到挑战 c。","签名中的响应 z = y + c·s₁，把秘密贡献藏进掩码里。验证时，阿橘用公钥、响应和签名中的提示信息（Hint）重建承诺的高位，重新计算挑战，同时检查编码和响应范围。","这个飞镖图只演示筛选的直觉。完整标准还有其他拒绝条件，平均约需 4 到 5 轮。安全性涉及 Module-LWE 和寻找短向量关系的 Module-SIS 等问题。"]
+  },
+  {
+    name:"一支短箭头", group:"三种签名", tag:"FN-DSA · 从星星到路口", draw:nearest,
+    title:"怎样用一支短箭头<br><span>证明你认得路？</span>",
+    copy:["把格想成一座城市的路口。把消息和随机值变成地图上的一颗星。小夏手里有一张秘密地图，能在附近挑出一个路口。","阿橘可以检查两件事。箭头是否真的指到<b>合法路口</b>？长度是否<b>在规定范围内</b>？两关都过才算数。"],
+    steps:["放星星","走远了","找近点"],
+    cues:["星星是目标，金色圈标出允许的最大距离。","这个路口是真的，可箭头太长，验签失败。","私钥帮助小夏在附近随机选点。符合规则的短箭头就能通过。"],
+    detail:"为什么不总选最近的路口？",
+    notes:["反复按同一套路选择最近点，很多签名放在一起，可能泄露秘密地图的形状。Falcon 用经过设计的高斯采样挑选附近的点。","具体来说，签名者利用 NTRU 格的短基采样。验证者用消息、随机值和公钥重建向量的另一部分，再检查整体长度。真正的格有很多维，二维例子只帮助建立直觉。","Falcon 的签名紧凑。签名过程的高精度采样与侧信道防护增加了工程难度。NIST 的 FN-DSA 标准 FIPS 206 仍在制定中，后面的数字取自 Falcon 提交规格。"]
+  },
+  {
+    name:"只能往前的印章", group:"三种签名", tag:"SLH-DSA · 第一步，哈希链", draw:chain,
+    title:"一枚印章，<br><span>只能盖一次？</span>",
+    copy:["把内容放进<b>哈希机</b>，得到一串短指纹。把指纹再放进去，就得到下一串。顺着算很容易，倒推回去却很难。","在这条玩具链上，拿到第 3 格的人也能算出第 4 格。真正的一次性签名会用多条链，再加一道<b>校验和</b>，防止别人改数字。"],
+    steps:["做指纹","交第 3 格","再走 5 步"],
+    cues:["从秘密起点向前算 8 次，公开链尾。格子里的数字代表位置。","只展示第 3 格，前面的秘密还藏着。","阿橘自己往后算 5 次，刚好对上链尾。"],
+    detail:"那别人也能往前走，冒充数字 4 吗？",
+    notes:["<b>只用这一条链，确实可以。</b>拿到第 3 格就能算出第 4 格。真正的 WOTS+ 会组合多条链，给消息的数字再配上校验和。想把某些数字往前改，就需要在其他链上倒着走。","一次性密钥重复给不同消息签名，会暴露更多链上的位置。想象两张只刮开一部分的刮刮卡，叠起来就会看到更多秘密。","这里用 8 步便于数格。FIPS 205 的 WOTS+ 用多条最长 15 步的链，链尾还要一起压缩。"]
+  },
+  {
+    name:"把许多印章装进一棵树", group:"三种签名", tag:"SLH-DSA · 第二步，哈希树", draw:tree,
+    title:"有一大箱印章，<br><span>要记住每枚吗？</span>",
+    copy:["把许多一次性公钥排成树叶，两两合并做指纹，一路算到树顶。阿橘记住<b>树根</b>，就能验证这箱印章中的一枚。","真正的 SLH-DSA 还用一组能签少数几次的密钥（<b>FORS</b>）处理消息，再用多层树证明它属于这套公钥。"],
+    steps:["选叶子","带上邻居","核对树根"],
+    cues:["小夏使用第 5 号叶子对应的密钥。叶子从 0 开始编号。","每一层带上相邻那一支的指纹。8 片叶子只需带 3 个邻居。","阿橘自己一路合并，算出的根必须与可信的根相同。"],
+    detail:"为什么不用记哪枚印章用过了？",
+    notes:["上图先演示一棵 Merkle 树。真正的 SLH-DSA 用消息、随机化值和公钥等生成摘要，一部分决定选哪一组 FORS 密钥，其余部分交给它签。FORS 可以承受少量复用，参数设计也把重复选中的风险算在内。","树底下一次性密钥认证的是指定的 FORS 公钥。同一个位置被再次选到时，认证对象仍然相同。各层再往上认证，最后到达公开的树根。签名者由此可以免去逐次维护叶子计数器的负担。","SLH-DSA 的前身叫 SPHINCS+。FIPS 205 的完整公钥由公开种子和顶层树根组成，依参数集为 32、48 或 64 字节。代价是签名较大，适合能接受这种开销且希望采用哈希路线的场景。"]
+  },
+  {
+    name:"公钥和签名比大小", group:"工程取舍", tag:"把字节换成行李", draw:sizes,
+    title:"换了新印章，<br><span>包裹重了多少？</span>",
+    copy:["一笔交易附一份签名。假如每天发 1 万笔，从 Ed25519 换成 ML-DSA-44，光签名就会多出约 <b>23.6 MB</b>。","再看看同一安全类别的两个方案。经常发送的<b>签名</b>和可以重复使用的<b>公钥</b>，大小排名刚好相反。"],
+    steps:["旧与新","比签名","比公钥"],
+    cues:["64 字节变成 2,420 字节，约为原来的 38 倍。这里只比较体积。","同为 NIST 第 3 类，SLH-DSA-192s 的签名约为 ML-DSA-65 的 4.9 倍。","换成比公钥，ML-DSA-65 反而约为 SLH-DSA-192s 的 41 倍。"],
+    detail:"查看完整尺寸表和选型提示", notes:["SIZES"]
+  },
+  {
+    name:"多人钱包能挡住吗", group:"钱包与链上应用", tag:"MPC · 几个人共同签字", draw:wallet,
+    title:"钥匙分给三个人，<br><span>就能抗量子吗？</span>",
+    copy:["小夏的钱包规定，三个人中至少两个人同意，才可以一起生成一份签名。多方计算（<b>MPC</b>）能降低一个人泄密带来的风险。","链上最终验的如果还是 <b>ECDSA</b>，未来能从公开信息伪造这类签名的人，就可能绕过三个人的审批。"],
+    steps:["分开保管","共同签字","看链上"],
+    cues:["三个人分别保管秘密份额。单独一份无法按这套规则签名。","示例里，两人配合就能签，完整的私钥无需集中到一个地方。","链上只检查约定的签名。量子风险仍取决于这道检查。"],
+    detail:"比特币和以太坊，谁先露出公钥？",
+    notes:["<b>比特币</b>的传统 P2PKH 收款时只显示公钥哈希。花费时会公开公钥，如果同一密钥曾经使用过，它可能早已公开。Taproot 收款时就能看见用于验证的输出公钥。公钥公开本来就是正常设计，风险取决于签名难题是否依然可靠。","<b>以太坊</b>的普通账户发出签名交易后，别人可以从签名等信息恢复公钥。即使委托合约执行操作，原密钥的授权能力仍需考虑。合约钱包能否更换验签方式，取决于合约有没有留下升级或更换验证器的途径。","丢了私钥又没有恢复机制的账户，连迁移授权都很难发出。网络如果要处理这些余额，还要解决原持有人怎样证明身份的问题。"]
+  },
+  {
+    name:"钱包怎样少带行李", group:"钱包与链上应用", tag:"两种研究方案 · 仍在变化", draw:backup,
+    title:"一张票只能用一次，<br><span>忘了用到哪张呢？</span>",
+    copy:["比特币社区研究的 <b>SHRINCS</b> 像一叠有编号的票。平时记住用到哪张，能省空间。恢复旧备份时，计数器可能倒退。","如果无法确认状态，就得停用这叠票，换用较大的<b>无状态签名</b>。以太坊生态研究的 <b>leanSPHINCS</b> 则直接走无状态路线。"],
+    steps:["顺序取票","旧备份","换备用票"],
+    cues:["记住下一张票的编号，每张只用一次。","备份还以为 2 号票没用过。再用一次，可能危及签名安全。","计数器不可信就停用原路径。备用签名更大，却无需依赖旧编号。"],
+    detail:"草案中的签名有多大？",
+    notes:["<b>SHRINCS v0.2.0 草案</b>给出的有状态签名为 548～4,619 字节，无状态签名为 5,777 字节。具体长度和所用树形、位置有关。状态有疑问时，实现必须拒绝使用有状态路径。","<b>leanSPHINCS</b> 的这版研究参数使用 Keccak-256，签名为 5,646 字节。其经典随机置换模型下的安全证明覆盖每把密钥至多 34 万次签名请求。无状态仍有使用上限，论文未给出相应的量子安全证明。","这两项都处在研究或草案阶段。以太坊共识层另有 leanSig，采用类似 XMSS 的方法，一把密钥在指定时段只能签一次，聚合验证还需要额外的证明系统。资料页附有具体版本。"]
+  },
+  {
+    name:"新旧签名怎么交接", group:"迁移计划", tag:"让新旧设备顺利交接", draw:upgrade,
+    title:"给一座城换锁，<br><span>先从哪扇门开始？</span>",
+    copy:["先找出谁还在用旧钥匙、哪些秘密要保留很久、哪些设备最难升级。再让验签设备学会新规则，拿真实大小的证书和签名做测试。","一种过渡办法是<b>同一份更新包签两次</b>。按双签策略，两份签名都得通过。确认所有设备都能接住，再逐步停用旧规则。"],
+    steps:["列清单","试双签","切换"],
+    cues:["设备、证书、钱包和旧系统都要找到负责人。","同一份内容，旧章和新章都要验。缺一枚就拒绝。","验证升级覆盖率和恢复方案，再按计划停用旧算法。"],
+    detail:"2030 和 2035 是谁的时间表？",
+    notes:["NIST 在 2026 年 10 月发布了 IR 8547 正式版。按表 2，在其标准和指南范围内，表中 RSA、ECDSA、EdDSA 数字签名算法在 2030 年后进入弃用期，2035 年后不再允许用于相应用途。","部分美国联邦高价值资产和高影响系统有更早的要求，密钥建立和数字签名分别需在 2030、2031 年底前迁移。CNSA 2.0 面向美国国家安全系统。每个组织应结合自身适用要求安排时间。","<b>密码敏捷性</b>就是为下一次换算法留出空间。协议明确标识算法和参数，支持可变长度，绑定两份签名的消息和用途，并防止系统悄悄退回只检查旧签名。"]
+  },
+  {
+    name:"最后一题",group:"随堂小测",tag:"再看一眼开场的转账单",draw:receipt,
+    title:"只改了一个零，<br><span>到底少了什么？</span>",
+    copy:["有人把小夏签过的 100 元改成了 1,000 元，连原来的签名也一起复制了。按正常的验签规则，哪种说法对？"],
+    answers:["复制了签名就能通过。","金额变了，需要对新内容重新签名。","把这份转账单加密，就能让原签名通过。"],
+    responses:["用同一把公钥核对，旧签名能匹配 100 元的原单，匹配不了 1,000 元的新单。","答对了！真正值得担心的是，有人将来能给新金额造出一份有效签名。后量子签名要守住的就是这道关。","加密能保护内容的保密性。要证明新金额得到了授权，仍然需要对应的有效签名。"]
+  }
+];
+const sizesTable = [
+  ["Ed25519","32","64","传统"],
+  ["ECDSA P-256","33 / 65","64","传统"],
+  ["RSA-2048","视编码而定","256","传统"],
+  ["Falcon-512","897","666","1（目标）"],
+  ["Falcon-1024","1,793","1,280","5（目标）"],
+  ["ML-DSA-44","1,312","2,420","2"],
+  ["ML-DSA-65","1,952","3,309","3"],
+  ["ML-DSA-87","2,592","4,627","5"],
+  ["SLH-DSA-128s","32","7,856","1"],
+  ["SLH-DSA-128f","32","17,088","1"],
+  ["SLH-DSA-192s","48","16,224","3"],
+  ["SLH-DSA-192f","48","35,664","3"],
+  ["SLH-DSA-256s","64","29,792","5"],
+  ["SLH-DSA-256f","64","49,856","5"]
+];
+const references = [
+  ["基础与标准",[
+    ["RSA 公私钥的定义 · RFC 8017 §3","https://www.rfc-editor.org/rfc/rfc8017.html#section-3"],
+    ["确定性 ECDSA · RFC 6979","https://www.rfc-editor.org/rfc/rfc6979.html"],
+    ["Ed25519 · RFC 8032 §5.1","https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1"],
+    ["椭圆曲线点的编码 · SEC 1 §2.3.3","https://www.secg.org/sec1-v2.pdf"],
+    ["ML-KEM · FIPS 203","https://csrc.nist.gov/pubs/fips/203/final"],
+    ["ML-DSA · FIPS 204，表 1、表 2、算法 8","https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf"],
+    ["SLH-DSA · FIPS 205，第 3 章、表 2","https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf"],
+    ["Falcon 规格 · §3.13","https://falcon-sign.info/falcon.pdf"],
+    ["NIST 后量子密码标准化进度","https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization"]
+  ]],
+  ["量子原理与迁移",[
+    ["IBM Quantum · 单个量子系统与测量","https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information"],
+    ["IBM Quantum · H 门的作用与矩阵","https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.HGate"],
+    ["Grover · 量子搜索与平均值反演","https://arxiv.org/abs/quant-ph/9605043"],
+    ["Shor · 量子计算机上的分解与离散对数算法","https://arxiv.org/abs/quant-ph/9508027"],
+    ["Roetteler 等 · 椭圆曲线的量子资源估算（2017）","https://arxiv.org/abs/1706.06752"],
+    ["Gidney · RSA-2048 量子资源估算（2025）","https://arxiv.org/abs/2505.15917"],
+    ["NIST 常见问题 · AES 和双签名","https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs"],
+    ["NIST IR 8547 正式版 · §3 与 §4.1.1","https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"],
+    ["NSA · CNSA 2.0 的适用范围","https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/"]
+  ]],
+  ["钱包与链上方案",[
+    ["MPC 多方签名实现 · Fireblocks","https://github.com/fireblocks/mpc-lib"],
+    ["比特币开发指南 · P2PKH","https://developer.bitcoin.org/devguide/transactions.html#p2pkh-script-validation"],
+    ["Taproot · BIP 341","https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"],
+    ["以太坊 · EIP-7702 授权","https://eips.ethereum.org/EIPS/eip-7702"],
+    ["以太坊 · ERC-1271 合约签名验证","https://eips.ethereum.org/EIPS/eip-1271"],
+    ["SHRINCS 草案 v0.2.0","https://github.com/SHRINCS/shrincs-bip/blob/dca921a87d3829b432669bca73ca5086ef8f8b5f/SHRINCS.md"],
+    ["leanSPHINCS 研究参数 · 525b168","https://github.com/leanEthereum/leanVM/blob/525b168bf5659ee5a8f87e3e7ff9d0944d54e2d5/doc/lean_sphincs/main.tex"],
+    ["leanSig 研究项目","https://github.com/leanEthereum/leanSig"]
+  ]]
+];
+
+const get=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const paths={
+  left:'M20 12H4m7-7-7 7 7 7',
+  right:'M4 12h16m-7-7 7 7-7 7',
+  list:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',
+  book:'M12 6Q8 2 2 5v15q6-3 10 0 4-3 10 0V5q-6-3-10 1v14',
+  screen:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+  exit:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 8v.2M12 12v4',
+  pause:'M8 5v14m8-14v14',
+  play:'M6 4l13 8L6 20Z',
+  replay:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+  plus:'M4 12h16M12 4v16',
+  close:'M6 6l12 12M18 6 6 18'
+};
+function icon(name){
+  const width=name==='pause'?3.8:2;
+  const fill=name==='play'?'currentColor':'none';
+  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+fill+'" stroke="currentColor" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
+}
+const number=n=>String(n).padStart(2,'0');
+function pageNumber(){
+  const hash=location.hash.slice(1);
+  if(!/^s\d+$/.test(hash))return 0;
+  return Math.min(slides.length-1,Number(hash.slice(1)));
+}
+let index=pageNumber(),c,t=0,previous=0,raf=0,playing=false,tampered=false,chosen=-1,priorStep=-1;
+const modal=get('more');
+const page=get('page');
+const last=slides.length-1;
+const menuButtons=[];
+let resumeOnClose=false,sample=1;
+const isQuiz=()=>index===last;
+let bonus=false;
+const activeStory=()=>bonus?measurementStory:slides[index];
+const storyEnd=()=>activeStory().steps?.length||3;
+const stepFinish=step=>step===storyEnd()-1?storyEnd():step+.9999;
+function toggleButton(button,name,title,show=true){
+  button.innerHTML=icon(name)+(show?'<span>'+title+'</span>':'');
+  button.setAttribute('aria-label',title);
+  button.title=title;
+}
+toggleButton(get('contents'),'list','目录');
+toggleButton(get('sources'),'book','资料来源');
+get('sources').lastElementChild.className='optional';
+toggleButton(get('close'),'close','关闭',false);
+toggleButton(get('prev'),'left','上一幕');
+get('home').onclick=()=>go(0);
+get('prev').onclick=()=>go(index-1);
+get('next').onclick=()=>go(index===last?0:index+1);
+function updateScreen(){
+  const full=!!document.fullscreenElement;
+  toggleButton(get('screen'),full?'exit':'screen',full?'退出全屏':'全屏');
+  get('screen').lastElementChild.className='optional';
+}
+if(!document.fullscreenEnabled){
+  get('screen').style.display='none';
+}else{
+  updateScreen();
+  document.addEventListener('fullscreenchange',updateScreen);
+  get('screen').onclick=async()=>{
+    try{
+      if(document.fullscreenElement)await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{
+      info('全屏显示','<p>当前浏览器限制了网页全屏。可以用浏览器的全屏菜单继续演示。</p>');
+    }
+  };
+}
+slides.forEach((s,i)=>{
+  const el=document.createElement('button');
+  el.title=number(i+1)+' '+s.name;
+  el.setAttribute('aria-label',el.title);
+  el.onclick=()=>go(i);
+  get('track').append(el);
+  menuButtons.push(el);
+});
+function updatePlayer(){
+  if(isQuiz())return;
+  const play=get('play');
+  if(playing)toggleButton(play,'pause','暂停',!index);
+  else if(t>=storyEnd())toggleButton(play,'replay','重播',!index);
+  else toggleButton(play,'play','播放',!index);
+  if(index)get('rewind').style.visibility=t>=storyEnd()?'hidden':'visible';
+}
+function draw(){
+  const story=activeStory();
+  c.save();
+  c.setTransform(2.5,0,0,2.5,0,0);
+  c.clearRect(0,0,560,400);
+  c.lineCap='round';c.lineJoin='round';
+  story.draw(t);
+  c.restore();
+  if(!story.steps)return;
+  const step=Math.min(Math.floor(t),story.steps.length-1);
+  const btns=document.querySelectorAll('.step');
+  if(step!==priorStep){
+    get('step-no').textContent=step+1;
+    get('cue').textContent=story.cues[step];
+    if(story.draw===interference&&step===2&&hasMeasured){
+      get('cue').textContent='这次测到 '+sample+'。'+(sample===0?'没有得到周期线索。再试一次吧。':sample===8?'8/16 化简成 1/2，只得到部分线索。':'分数 '+sample+'/16 约分后分母是 4，可以试着验证周期 4。');
+    }
+    btns.forEach((b,j)=>{
+      b.setAttribute('aria-pressed',j===step);
+      if(j!==step)b.style.setProperty('--fill',0);
+    });
+    priorStep=step;
+  }
+  btns[step].style.setProperty('--fill',String(t-step));
+  if(story.draw===qubit)updateGateControls(step,t-step);
+  if(story.draw===groverIntro){
+    const answer=keyNames[matchingKey];
+    const msg=t>=2.7?'三支箭头从 +1 降到 0，'+answer+' 从 −1 翻到 +2。这个四选一的例子里，测量一定得到 '+answer+'。':
+      t>=2?'三支向上，一支向下，平均高度是 0.5。以它为镜面，把箭头尖翻到另一侧。':story.cues[step];
+    if(get('cue').textContent!==msg)get('cue').textContent=msg;
+  }
+}
+function loop(now){
+  if(!playing)return;
+  if(!previous)previous=now;
+  const singleStep=activeStory().draw===qubit&&lab.stop!=null;
+  const duration=singleStep?lab.duration:activeStory().duration||(index?4400:1030);
+  const end=singleStep?lab.stop:storyEnd();
+  t=Math.min(end,t+Math.min(100,now-previous)/duration);
+  previous=now;
+  draw();
+  if(t===end){playing=false;updatePlayer()}
+  else raf=requestAnimationFrame(loop);
+}
+function run(play,from=t){
+  cancelAnimationFrame(raf);
+  if(!activeStory().draw){playing=false;previous=0;t=0;return}
+  if(activeStory().draw===quantumComputer&&from===0)prepareExample();
+  t=from;previous=0;
+  playing=play&&!isQuiz();
+  draw();updatePlayer();
+  if(playing)raf=requestAnimationFrame(loop);
+}
+function togglePlay(){
+  if(activeStory().draw===qubit){
+    if(t>=storyEnd())startLab();
+    else if(lab.stop!=null&&t>=lab.stop)lab.stop=null;
+  }
+  if(!isQuiz())run(!playing,t>=storyEnd()?0:t);
+}
+function changeBill(){
+  tampered=!tampered;
+  toggleButton(get('tamper'),tampered?'replay':'plus',tampered?'还原 100 元':'偷偷加个零');
+  get('verdict').textContent=tampered?'验签失败！旧签名只认那张 100 元的单子。':'验签通过。小夏签过的金额是 100 元。';
+  run(!reduced.matches,reduced.matches?3:1.29);
+}
+function revealAnswer(i){
+  chosen=i;
+  document.querySelectorAll('.answers button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  get('feedback').textContent=slides[index].responses[i];
+  draw();
+}
+let hasMeasured=false;
+function measure(){
+  sample=Math.floor(Math.random()*4)*4;
+  hasMeasured=true;priorStep=-1;
+  run(false,3);
+  get('measure').lastElementChild.textContent='再测一次';
+}
+function go(to,write=true,experiment=false){
+  if(to<0||to>last)return;
+  cancelAnimationFrame(raf);index=to;
+  if(write&&pageNumber()!==index){
+    try{history.replaceState(null,'','#s'+index)}
+    catch{location.hash='s'+index}
+  }
+  if(modal.open){resumeOnClose=false;modal.close()}
+  tampered=false;chosen=-1;priorStep=-1;sample=1;hasMeasured=false;
+  bonus=experiment&&slides[index].draw===groverIntro;
+  const s=activeStory();
+  if(s.draw===qubit)startLab();
+  if(s.draw===groverIntro)matchingKey=2;
+  if(s.draw===quantumComputer)prepareExample();
+  if(s.comparison)renderComparison(s);
+  else renderStory(s);
+  get('counter').textContent=number(index+1)+' / '+number(slides.length);
+  get('chapter').textContent=s.group;
+  menuButtons.forEach((b,j)=>{
+    b.classList.toggle('past',j<index);
+    if(j===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  });
+  get('prev').disabled=index===0;
+  get('next').innerHTML=(isQuiz()?'回到开场':index===0?'开始讲解':'下一幕')+icon(isQuiz()?'replay':'right');
+  document.title=s.name+' · 后量子密码动画课';
+  const still=reduced.matches||isQuiz()||!s.draw;
+  const stillTime=s.steps?0.9999:3;
+  run(!still,still?stillTime:0);
+  window.scrollTo(0,0);
+}
+function renderComparison(s){
+  c=null;
+  const rows=s.comparison.map(([name,threat,method,level,impact,action])=>{
+    const search=threat==='Grover';
+    const tone=search?(impact==='128'?'caution':'margin'):'critical';
+    const effect=search?'<span class="estimate" aria-label="从 2 的 '+impact+' 次方降至 2 的 '+impact/2+' 次方">2<sup>'+impact+'</sup> → 2<sup>'+impact/2+'</sup></span>':impact;
+    return '<tr><th scope="row">'+name+'</th><td><span class="threat '+threat.toLowerCase()+'">'+threat+
+      '</span><span class="method">'+method+'</span></td><td><strong class="'+tone+'">'+level+
+      '</strong><span class="effect">'+effect+'</span></td><td>'+action+'</td></tr>';
+  }).join('');
+  page.innerHTML='<article class="comparison"><div class="eyebrow"><i class="burst"></i>'+s.tag+'</div>'+
+    '<h1 tabindex="-1">'+s.title+'</h1>'+
+    '<div class="table-frame"><table aria-label="'+s.name+'" aria-describedby="impact-note"><thead><tr>'+
+    '<th scope="col">密码算法</th><th scope="col"><span class="qualifier">主要</span>量子威胁</th><th scope="col">影响程度</th><th scope="col">应对方案</th>'+
+    '</tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="comparison-foot"><p id="impact-note">假设量子计算机足够强大且可靠。箭头表示查询次数的量级（经典计算 → 理想量子计算）。</p>'+
+    '<button id="details" class="jump">'+icon('info')+'<span>'+s.detail+'</span></button></div></article>';
+  get('details').onclick=()=>notes(s);
+}
+function renderStory(s){
+  const cover=index===0;
+  const colors=[sun,mint,purple,orange];
+  const paragraphs=s.copy.map(p=>'<p>'+p+'</p>').join('');
+  let extra='',controls='';
+  if(cover){
+    extra='<button id="tamper" class="action"></button><div class="cover-note" id="verdict" role="status">原来的单子验签通过。试着改一改金额。</div>';
+    controls='<div class="ctrl cover-ctrl"><button class="control" id="play"></button></div>';
+  }else if(isQuiz()){
+    extra='<div class="answers">'+s.answers.map((a,j)=>'<button type="button" class="'+(j===1?'yes':'')+'" aria-pressed="false"><b>'+['A','B','C'][j]+'</b>'+a+'</button>').join('')+'</div><div id="feedback" role="status"></div>';
+  }else{
+    extra='<button id="details" class="jump">'+icon('info')+'<span>'+s.detail+'</span></button>';
+    if(s.draw===groverIntro){
+      extra='<div class="interactive"><button class="measure" id="newLock">'+icon('replay')+'<span>换把锁再试</span></button>'+extra+'</div>';
+    }
+    if(s.draw===quantumComputer){
+      extra='<div class="interactive"><button class="measure" id="readAgain">原样再读</button>'+
+        '<button class="measure" id="newRun">重新准备再测</button></div>'+extra+
+        '<button class="jump" id="toKeys">'+icon('left')+'<span>回到四把钥匙</span></button>';
+    }
+    if(s.draw===qubit){
+      extra='<div class="interactive h-controls" role="group" aria-label="量子比特实验">'+
+        '<button class="measure" id="hGate">按一次 H</button>'+
+        '<button class="measure" id="middle" role="switch" aria-checked="false" title="从 0 开始，在两个 H 门之间加一次测量">中途测量</button>'+
+        '<button class="measure" id="batch" title="每次从 0 重新准备，重复当前步骤并统计结果">测 100 次</button></div>'+extra;
+    }
+    if(s.draw===interference){
+      extra='<div class="interactive"><button class="measure" id="measure">'+icon('replay')+'<span>模拟测一次</span></button>'+extra+'</div>';
+    }
+    const steps=s.steps.map((label,j)=>'<button class="step" title="定格在第 '+(j+1)+' 步">'+label+'</button>').join('');
+    controls='<figcaption class="caption"><span class="index" id="step-no"></span><span id="cue"></span></figcaption>'+
+      '<div class="ctrl"><div class="stepbar" role="group" aria-label="分步查看，选择一步即可定格">'+steps+'</div>'+
+      '<div class="sidebuttons"><button class="disk" id="rewind"></button><button class="disk" id="play"></button></div></div>';
+  }
+  page.innerHTML='<article class="story enter '+(cover?'cover':'')+'" style="--highlight:'+colors[index%4]+'">'+
+    '<div class="copy"><div class="eyebrow"><i class="burst"></i>'+s.tag+'</div><h1 tabindex="-1">'+s.title+'</h1>'+
+    '<div class="prose">'+paragraphs+'</div>'+extra+'</div>'+
+    '<figure class="art"><div class="stage"><canvas role="img" id="art" width="1400" height="1000" aria-label="'+(s.cues?s.cues.join(' '):s.name)+'"></canvas></div>'+controls+'</figure></article>';
+  c=get('art').getContext('2d');
+  if(cover){
+    toggleButton(get('tamper'),'plus','偷偷加个零');
+    get('tamper').onclick=changeBill;
+  }else if(isQuiz()){
+    document.querySelectorAll('.answers button').forEach((button,j)=>button.onclick=()=>revealAnswer(j));
+  }else{
+    get('details').onclick=()=>notes(s);
+    if(s.draw===groverIntro){
+      get('cue').setAttribute('role','status');
+      get('newLock').onclick=()=>{
+        matchingKey=(matchingKey+1)%4;
+        priorStep=-1;
+        run(!reduced.matches,reduced.matches?1.9999:1.11);
+      };
+    }
+    if(s.draw===quantumComputer){
+      get('cue').setAttribute('role','status');
+      get('toKeys').onclick=()=>go(index);
+      get('readAgain').onclick=()=>recordMeasurement(false);
+      get('newRun').onclick=()=>recordMeasurement(true);
+    }
+    if(s.draw===qubit){
+      get('cue').setAttribute('role','status');
+      get('hGate').onclick=()=>gateAction('gate');
+      get('middle').onclick=()=>gateAction('middle');
+      get('batch').onclick=()=>gateAction('batch');
+    }else if(get('measure'))get('measure').onclick=measure;
+    document.querySelectorAll('.step').forEach((button,j)=>button.onclick=()=>{
+      if(s.draw===qubit)startLab();
+      run(false,stepFinish(j));
+    });
+    toggleButton(get('rewind'),'replay','从头播放',false);
+    get('rewind').onclick=()=>{
+      if(s.draw===qubit)startLab();
+      run(true,0);
+    };
+  }
+  if(!isQuiz())get('play').onclick=togglePlay;
+}
+function info(title,body){
+  resumeOnClose=playing;
+  if(playing)run(false);
+  get('dialog-title').textContent=title;
+  get('dialog-body').innerHTML=body;
+  modal.showModal();modal.scrollTop=0;
+}
+function notes(s){
+  if(s.notes[0]!=='SIZES'){
+    const link=s.draw===groverIntro?'<button id="measureDemo" class="measure">再看两位测量实验 '+icon('right')+'</button>':'';
+    const table=s.draw===qubit?'<table aria-label="两次 H 门后的理论概率"><thead><tr><th>两次 H 门之间</th><th>读到 0</th><th>读到 1</th></tr></thead><tbody><tr><td>不测量</td><td>100%</td><td>0%</td></tr><tr><td>测量一次</td><td>50%</td><td>50%</td></tr></tbody></table>':'';
+    info(s.detail,table+s.notes.map(n=>'<p>'+n+'</p>').join('')+link);
+    if(link)get('measureDemo').onclick=()=>go(index,false,true);
+    return;
+  }
+  const rows=sizesTable.map(row=>'<tr>'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('');
+  info('签名与公钥各占多少字节？',
+    '<p>先选合适的安全类别，再看系统经常传输哪一项。1 万笔的例子只算签名本身，按每 MB 一百万字节计算。</p>'+
+    '<table><thead><tr><th>算法</th><th>公钥</th><th>签名</th><th>类别</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<p>ECDSA P-256 公钥按压缩和未压缩的点编码列出，签名按固定长度的两个数拼接。采用 DER 编码时，签名长度会变化。RSA 公钥长度取决于编码和指数。</p>'+
+    '<p>Falcon 采用提交规格，FN-DSA 仍在标准化。SLH-DSA 的 s 代表更小的签名，f 代表更快的签名。SHA2 和 SHAKE 两种实例在相同参数档的长度一致。</p>'+
+    '<p>可先评估 ML-DSA 的速度与兼容性。签名空间特别紧时可关注 Falcon 的进展。需要采用不同数学基础时，可评估 SLH-DSA。最终要实测签名、验签和传输的总成本。</p>');
+}
+get('sources').onclick=()=>info('资料来源',
+  '<p>资料核对至 2026 年 12 月 12 日。动画采用小数字演示原理，打开下列原文需要联网。</p>'+
+  references.map(([name,links])=>'<h3>'+name+'</h3><ul class="source-list">'+links.map(([label,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a></li>').join('')+'</ul>').join(''));
+get('contents').onclick=()=>{
+  info('选择一幕','<div class="toc">'+slides.map((s,i)=>'<button '+(index===i?'aria-current="step"':'')+'><small>'+number(i+1)+'</small>'+s.name+'</button>').join('')+'</div>'+
+    '<p class="keys">← → 翻页，空格暂停或继续。点动画下的步骤可以定格。</p>');
+  document.querySelectorAll('.toc button').forEach((button,i)=>button.onclick=()=>go(i));
+};
+get('close').onclick=()=>modal.close();
+modal.addEventListener('close',()=>{
+  if(resumeOnClose&&!modal.open)run(true);
+  resumeOnClose=false;
+});
+modal.onclick=e=>{
+  const r=modal.getBoundingClientRect();
+  if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close();
+};
+window.addEventListener('hashchange',()=>{if(pageNumber()!==index)go(pageNumber(),false)});
+document.addEventListener('keydown',e=>{
+  if(modal.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(index+1);
+  else if(e.key==='ArrowLeft'||e.key==='PageUp')go(index-1);
+  else if(e.key==='Home')go(0);
+  else if(e.key==='End')go(last);
+  else if(e.code==='Space'&&activeStory().draw&&(!e.target.closest('button,a')||!e.target.matches(':focus-visible')))togglePlay();
+  else return;
+  e.preventDefault();
+});
+document.addEventListener('visibilitychange',()=>{previous=0});
+go(index,false);
+
+</script>
+</body>
+</html>
