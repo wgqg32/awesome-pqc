@@ -1,0 +1,62 @@
+<div id="pqc-hash">
+  <style>
+    #pqc-hash { color: var(--foreground); display: grid; gap: calc(var(--font-size-base, 14px) * 1.5); }
+    #pqc-hash .hash-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--font-size-base, 14px) * 2); }
+    #pqc-hash .hash-panel { display: grid; gap: calc(var(--font-size-base, 14px) * .75); min-width: 0; }
+    #pqc-hash .hash-input { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--font-size-base, 14px) * .5); }
+    #pqc-hash .hash-pipeline { display: flex; align-items: center; gap: calc(var(--font-size-base, 14px) * .5); }
+    #pqc-hash .hash-arrow { width: 16px; height: 40px; color: var(--foreground); flex: 0 0 auto; }
+    #pqc-hash .hash-bitmap { width: min(100%, 256px); height: auto; display: block; }
+    #pqc-hash .hash-one { fill: var(--viz-series-1); }
+    #pqc-hash .hash-zero { fill: color-mix(in srgb, var(--foreground) 12%, var(--background)); }
+    #pqc-hash .hash-digest { display: block; overflow-wrap: anywhere; word-break: break-all; }
+    #pqc-hash .hash-legend { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--font-size-base, 14px) * .75); }
+    #pqc-hash .hash-key { display: inline-flex; align-items: center; gap: calc(var(--font-size-base, 14px) * .4); }
+    #pqc-hash .hash-swatch { width: 10px; height: 10px; display: inline-block; }
+    #pqc-hash .hash-key-one { background: var(--viz-series-1); }
+    #pqc-hash .hash-key-zero { background: color-mix(in srgb, var(--foreground) 12%, var(--background)); }
+    #pqc-hash .hash-note { color: var(--muted-foreground); }
+    @media (max-width: 560px) { #pqc-hash .hash-panels { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <div class="hash-legend" aria-label="Input and output change">
+    <span>H → h：<strong>1 input bit</strong> 改变</span>
+    <span>本例 <strong>125 / 256 output bits</strong> 改变</span>
+  </div>
+  <div class="hash-panels">
+    <div class="hash-panel">
+      <div class="hash-input"><span>Message A</span><code>"Hello"</code><span class="hash-note">UTF-8</span></div>
+      <div class="hash-pipeline">
+        <svg class="hash-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1V36M3 30L8 36L13 30"/></svg>
+        <span>SHA-256 → Digest A</span>
+      </div>
+      <svg class="hash-bitmap" viewBox="0 0 190 190" role="img" aria-labelledby="hash-title-a hash-desc-a">
+        <title id="hash-title-a">SHA-256 Digest of Hello</title>
+        <desc id="hash-desc-a">256 bits arranged left to right, top to bottom, most significant bit first. Dark cells represent 1 and light cells represent 0. Hex digest: 185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969.</desc>
+        <defs><pattern id="pqc-hash-grid-a" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="hash-zero" width="10" height="10"/></pattern></defs>
+        <rect width="190" height="190" fill="url(#pqc-hash-grid-a)"/>
+        <path class="hash-one" d="M36 0h10v10h-10z M48 0h10v10h-10z M108 0h10v10h-10z M132 0h10v10h-10z M144 0h10v10h-10z M156 0h10v10h-10z M168 0h10v10h-10z M180 0h10v10h-10z M0 12h10v10h-10z M48 12h10v10h-10z M60 12h10v10h-10z M84 12h10v10h-10z M96 12h10v10h-10z M120 12h10v10h-10z M132 12h10v10h-10z M168 12h10v10h-10z M180 12h10v10h-10z M24 24h10v10h-10z M72 24h10v10h-10z M108 24h10v10h-10z M120 24h10v10h-10z M132 24h10v10h-10z M180 24h10v10h-10z M0 36h10v10h-10z M12 36h10v10h-10z M24 36h10v10h-10z M36 36h10v10h-10z M48 36h10v10h-10z M60 36h10v10h-10z M72 36h10v10h-10z M120 36h10v10h-10z M156 36h10v10h-10z M180 36h10v10h-10z M0 48h10v10h-10z M12 48h10v10h-10z M24 48h10v10h-10z M36 48h10v10h-10z M60 48h10v10h-10z M84 48h10v10h-10z M108 48h10v10h-10z M120 48h10v10h-10z M180 48h10v10h-10z M0 60h10v10h-10z M24 60h10v10h-10z M60 60h10v10h-10z M72 60h10v10h-10z M96 60h10v10h-10z M108 60h10v10h-10z M120 60h10v10h-10z M132 60h10v10h-10z M144 60h10v10h-10z M156 60h10v10h-10z M0 72h10v10h-10z M36 72h10v10h-10z M72 72h10v10h-10z M84 72h10v10h-10z M96 72h10v10h-10z M144 72h10v10h-10z M168 72h10v10h-10z M180 72h10v10h-10z M24 84h10v10h-10z M48 84h10v10h-10z M60 84h10v10h-10z M72 84h10v10h-10z M120 84h10v10h-10z M156 84h10v10h-10z M168 84h10v10h-10z M12 96h10v10h-10z M72 96h10v10h-10z M84 96h10v10h-10z M156 96h10v10h-10z M168 96h10v10h-10z M0 108h10v10h-10z M12 108h10v10h-10z M24 108h10v10h-10z M48 108h10v10h-10z M60 108h10v10h-10z M120 108h10v10h-10z M132 108h10v10h-10z M12 120h10v10h-10z M48 120h10v10h-10z M60 120h10v10h-10z M72 120h10v10h-10z M96 120h10v10h-10z M108 120h10v10h-10z M132 120h10v10h-10z M144 120h10v10h-10z M168 120h10v10h-10z M12 132h10v10h-10z M36 132h10v10h-10z M84 132h10v10h-10z M96 132h10v10h-10z M60 144h10v10h-10z M72 144h10v10h-10z M84 144h10v10h-10z M96 144h10v10h-10z M108 144h10v10h-10z M132 144h10v10h-10z M180 144h10v10h-10z M12 156h10v10h-10z M24 156h10v10h-10z M36 156h10v10h-10z M60 156h10v10h-10z M72 156h10v10h-10z M108 156h10v10h-10z M144 156h10v10h-10z M24 168h10v10h-10z M60 168h10v10h-10z M72 168h10v10h-10z M120 168h10v10h-10z M132 168h10v10h-10z M144 168h10v10h-10z M36 180h10v10h-10z M48 180h10v10h-10z M84 180h10v10h-10z M108 180h10v10h-10z M120 180h10v10h-10z M144 180h10v10h-10z M180 180h10v10h-10z"/>
+      </svg>
+      <code class="hash-digest">185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969</code>
+    </div>
+    <div class="hash-panel">
+      <div class="hash-input"><span>Message B</span><code>"hello"</code><span class="hash-note">UTF-8</span></div>
+      <div class="hash-pipeline">
+        <svg class="hash-arrow" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1V36M3 30L8 36L13 30"/></svg>
+        <span>SHA-256 → Digest B</span>
+      </div>
+      <svg class="hash-bitmap" viewBox="0 0 190 190" role="img" aria-labelledby="hash-title-b hash-desc-b">
+        <title id="hash-title-b">SHA-256 Digest of hello</title>
+        <desc id="hash-desc-b">256 bits arranged left to right, top to bottom, most significant bit first. Dark cells represent 1 and light cells represent 0. Hex digest: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824.</desc>
+        <defs><pattern id="pqc-hash-grid-b" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="hash-zero" width="10" height="10"/></pattern></defs>
+        <rect width="190" height="190" fill="url(#pqc-hash-grid-b)"/>
+        <path class="hash-one" d="M24 0h10v10h-10z M48 0h10v10h-10z M60 0h10v10h-10z M96 0h10v10h-10z M108 0h10v10h-10z M120 0h10v10h-10z M132 0h10v10h-10z M168 0h10v10h-10z M12 12h10v10h-10z M48 12h10v10h-10z M60 12h10v10h-10z M84 12h10v10h-10z M96 12h10v10h-10z M120 12h10v10h-10z M132 12h10v10h-10z M144 12h10v10h-10z M168 12h10v10h-10z M12 24h10v10h-10z M36 24h10v10h-10z M48 24h10v10h-10z M60 24h10v10h-10z M72 24h10v10h-10z M84 24h10v10h-10z M96 24h10v10h-10z M120 24h10v10h-10z M132 24h10v10h-10z M0 36h10v10h-10z M24 36h10v10h-10z M72 36h10v10h-10z M84 36h10v10h-10z M144 36h10v10h-10z M156 36h10v10h-10z M168 36h10v10h-10z M24 48h10v10h-10z M60 48h10v10h-10z M72 48h10v10h-10z M96 48h10v10h-10z M108 48h10v10h-10z M120 48h10v10h-10z M144 48h10v10h-10z M24 60h10v10h-10z M36 60h10v10h-10z M48 60h10v10h-10z M72 60h10v10h-10z M84 60h10v10h-10z M120 60h10v10h-10z M144 60h10v10h-10z M168 60h10v10h-10z M0 72h10v10h-10z M12 72h10v10h-10z M60 72h10v10h-10z M84 72h10v10h-10z M96 72h10v10h-10z M120 72h10v10h-10z M132 72h10v10h-10z M144 72h10v10h-10z M180 72h10v10h-10z M0 84h10v10h-10z M12 84h10v10h-10z M24 84h10v10h-10z M72 84h10v10h-10z M96 84h10v10h-10z M132 84h10v10h-10z M144 84h10v10h-10z M156 84h10v10h-10z M168 84h10v10h-10z M36 96h10v10h-10z M48 96h10v10h-10z M72 96h10v10h-10z M84 96h10v10h-10z M132 96h10v10h-10z M156 96h10v10h-10z M168 96h10v10h-10z M36 108h10v10h-10z M48 108h10v10h-10z M60 108h10v10h-10z M72 108h10v10h-10z M108 108h10v10h-10z M132 108h10v10h-10z M144 108h10v10h-10z M156 108h10v10h-10z M36 120h10v10h-10z M48 120h10v10h-10z M60 120h10v10h-10z M72 120h10v10h-10z M84 120h10v10h-10z M96 120h10v10h-10z M120 120h10v10h-10z M156 120h10v10h-10z M168 120h10v10h-10z M180 120h10v10h-10z M12 132h10v10h-10z M72 132h10v10h-10z M108 132h10v10h-10z M132 132h10v10h-10z M144 132h10v10h-10z M156 132h10v10h-10z M168 132h10v10h-10z M12 144h10v10h-10z M24 144h10v10h-10z M36 144h10v10h-10z M72 144h10v10h-10z M84 144h10v10h-10z M156 144h10v10h-10z M24 156h10v10h-10z M36 156h10v10h-10z M72 156h10v10h-10z M84 156h10v10h-10z M108 156h10v10h-10z M120 156h10v10h-10z M168 156h10v10h-10z M0 168h10v10h-10z M36 168h10v10h-10z M72 168h10v10h-10z M84 168h10v10h-10z M96 168h10v10h-10z M144 168h10v10h-10z M168 168h10v10h-10z M180 168h10v10h-10z M0 180h10v10h-10z M36 180h10v10h-10z M48 180h10v10h-10z M120 180h10v10h-10z M156 180h10v10h-10z"/>
+      </svg>
+      <code class="hash-digest">2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</code>
+    </div>
+  </div>
+  <div class="hash-legend">
+    <span class="hash-key"><span class="hash-swatch hash-key-one" aria-hidden="true"></span>bit 1</span>
+    <span class="hash-key"><span class="hash-swatch hash-key-zero" aria-hidden="true"></span>bit 0</span>
+    <span class="hash-note">每格 1 bit；按行从左到右读取；每个 Digest = 256 bits = 64 hex characters。</span>
+  </div>
+</div>
